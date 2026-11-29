@@ -1,3 +1,8 @@
+# 29/11/'26 1.0.10
+
+Fixed bug:
+- Programs being called twice when ran.
+
 # 28/11/'26 1.0.9
 
 Fixed bugs:

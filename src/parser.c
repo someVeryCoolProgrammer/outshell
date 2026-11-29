@@ -58,7 +58,6 @@ parser(void)
 		}
 
 		if (launch(amountOfTokens, tokens) == true) {
-			launch(amountOfTokens, tokens);
 			isFound = true;
 		}
 

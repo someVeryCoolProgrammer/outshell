@@ -32,7 +32,7 @@ launch(int argc, char **argv)
 		return 1;
 	}
 
-	WaitForSingleObject(pi.hProcess, INFINITE);
+	WaitForSingleObject(pi.hProcess, 0);
 	CloseHandle(pi.hProcess);
 	CloseHandle(pi.hThread);
 #else
