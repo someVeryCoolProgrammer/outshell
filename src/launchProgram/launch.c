@@ -6,12 +6,13 @@
 bool
 launch(int argc, char **argv)
 {
-#ifdef _WIN32
 	/* Launch a program.
+	 * 
 	 * Returns:
-	 *	true: Is successful.
-	 *	false: If process could not be created. */
+	 *	A boolean value based on if the program was able to launch.
+	 * */
 
+#ifdef _WIN32
 	STARTUPINFO si;
 	PROCESS_INFORMATION pi;
 
@@ -22,7 +23,7 @@ launch(int argc, char **argv)
 	if (argc == 0) {
 		return 1;
 	}
-
+	
 	if (CreateProcess(NULL, argv[0], NULL, NULL, false, 0, NULL, NULL, &si,
 			  &pi)) {
 		return true;

@@ -1,7 +1,7 @@
 # outshell's Coding Standards
 
 - Use tabs over spaces that a 8 spaces wide.
-- Use consistent and descriptive names for your variables, functions, parameters, structs, and files/directories.
+- Use consistent and descriptive names for your variables, functions, parameters, structs, and files/directories. 
 - Use DRY where appropriate.
 - Document all functions, somewhat like google style docstrings in python.
 - When writting documentation, get to the point as quick as possible.
@@ -11,7 +11,7 @@
 - Use cammel case for multi-name functions, structs, files/directories, parameters, variables, etc. Eg: char *foo;
 - Ai is allowed, but should be avoided because you don't know who owns the code.
 - 80 character limit.
-- Pointer alignment to the right.
+- Pointer alignment must be to the right.
 - Return types should be on a seperate line comparted function. Eg:
 ```c
 int

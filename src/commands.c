@@ -17,7 +17,7 @@
 int
 pwd(int argc, char **argv)
 {
-	// Print the current working directory the user is in.
+	// Print working directory.
 	char path[BUFFER];
 
 	if (argc == 1) {
@@ -102,7 +102,7 @@ echo(int argc, char **argv)
 int
 clear(int argc, char **argv)
 {
-	// Clearn screen.
+	// Clear the screen.
 
 #ifdef _WIN32
 	system("cls");
@@ -118,6 +118,8 @@ clear(int argc, char **argv)
 int
 setEnv(int argc, char **argv)
 {
+	// Set an environment variable.
+
 	if (argc >= 2 && SetEnvironmentVariable(argv[1], argv[2])) {
 		return 0;
 	} else {
