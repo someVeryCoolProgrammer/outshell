@@ -1,3 +1,8 @@
+# 30/11/'26 1.0.11
+
+Fixed bug:
+- Help command launching powershell's help guide. 
+
 # 29/11/'26 1.0.10
 
 Fixed bug:

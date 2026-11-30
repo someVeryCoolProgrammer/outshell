@@ -22,7 +22,7 @@ pwd(int argc, char **argv)
 
 	if (argc == 1) {
 		getCurrentDir(path, BUFFER);
-		printf("\n%s\n", path);
+		printf("\nPath \n%s\n", path);
 		return 0;
 	} else if (argc > 1 && strcmp(argv[1], "--help") == 0) {
 		printf("Print the current working directory you're in.\n"
@@ -92,9 +92,8 @@ echo(int argc, char **argv)
 {
 	// Print something to console.
 
-	// i starts at 1 to avoid printing "echo"
 	for (int i = 1; i < argc; i++) {
-		printf("%s\n", argv[i]);
+		printf("%s", argv[i]);
 	}
 	return 0;
 }
@@ -134,10 +133,14 @@ setEnv(int argc, char **argv)
 }
 
 int
-about(int argc, char **argv)
+about(int argc, char **argv) 
 {
 	// Print information about outshell.
-
+	if (argc > 1) {
+		fprintf(stderr, "\033[31mThis command takes no arguments.\033[0m\n");
+		return 1;	
+	}
+	
 	printf("outshell is a free and open-source shell that is avaiable for "
 	       "both windows and unix based operating systems. It is under the "
 	       "MIT license.\nCopyright someVeryCoolProgrammer 2026 "

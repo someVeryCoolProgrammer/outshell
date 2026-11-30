@@ -57,13 +57,14 @@ parser(void)
 			}
 		}
 
-		if (launch(amountOfTokens, tokens) == true) {
+		if (isFound == true) {
+			continue;		
+		} else if (launch(amountOfTokens, tokens) == true) {
 			isFound = true;
-		}
+		}	
 
 		if (isFound == false) {
-			// \033[31m Colours input red
-			printf("\033[31m'%s' was not found. Type: 'help' for "
+			fprintf(stderr, "\033[31m'%s' was not found. Type: 'help' for "
 			       "command list.\033[0m\n",
 			       tokens[0]);
 		}
