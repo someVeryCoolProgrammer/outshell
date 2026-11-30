@@ -125,8 +125,9 @@ setEnv(int argc, char **argv)
 	} else {
 		fprintf(stderr, "\033[31mPlease enter a environment variable "
 				"name and value.\nWhere name is the first "
-				"value and value is the second.\nValue is "
-				"optional.\033[0m\n");
+				"value and value is the second.\n Syntax: \n\t "
+				"env name value\n Note: Make sure not to use = "
+				"to assign a env var.\033[0m\n");
 		return 1;
 	}
 	return 0;
@@ -139,7 +140,8 @@ about(int argc, char **argv)
 
 	printf("outshell is a free and open-source shell that is avaiable for "
 	       "both windows and unix based operating systems. It is under the "
-	       "MIT license.\nCopyright someVeryCoolProgrammer 2026 -.\nRepository: "
+	       "MIT license.\nCopyright someVeryCoolProgrammer 2026 "
+	       "-.\nRepository: "
 	       "https://github.com/someVeryCoolProgrammer/outshell\n");
 	return 0;
 }

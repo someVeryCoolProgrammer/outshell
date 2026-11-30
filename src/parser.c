@@ -15,7 +15,7 @@ typedef struct
 } commands;
 
 #define BUFFER 4096
-#define TOKENIZED_USER_INPUT_MAX_LENGTH 1024 
+#define TOKENIZED_USER_INPUT_MAX_LENGTH 1024
 
 void
 parser(void)

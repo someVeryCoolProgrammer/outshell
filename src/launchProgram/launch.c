@@ -7,7 +7,7 @@ bool
 launch(int argc, char **argv)
 {
 	/* Launch a program.
-	 * 
+	 *
 	 * Returns:
 	 *	A boolean value based on if the program was able to launch.
 	 * */
@@ -23,7 +23,7 @@ launch(int argc, char **argv)
 	if (argc == 0) {
 		return 1;
 	}
-	
+
 	if (CreateProcess(NULL, argv[0], NULL, NULL, false, 0, NULL, NULL, &si,
 			  &pi)) {
 		return true;
