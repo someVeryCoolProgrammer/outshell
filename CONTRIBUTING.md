@@ -3,15 +3,13 @@
 - Use tabs over spaces that a 8 spaces wide.
 - Use consistent and descriptive names for your variables, functions, parameters, structs, and files/directories. 
 - Use DRY where appropriate.
-- Document all functions, somewhat like google style docstrings in python.
-- When writting documentation, get to the point as quick as possible.
-- Do not nest code at all.
-- User privacy is a priority.
-- All .md files should be all upder-case following cammel case for all multi-name files. Eg: EXAMPLE_ONE.md  
-- Use cammel case for multi-name functions, structs, files/directories, parameters, variables, etc. Eg: char *foo;
+- Document all functions somewhat like google style docstrings in python.
+- Never nest code.
+- All .md files should be all upder-case following snake case for all multi-name files. Eg: FOO_ONE.md  
+- Use cammel case for multi-name functions, structs, files/directories, parameters, variables, etc. Eg: char *fooChar;
 - Ai is allowed, but should be avoided because you don't know who owns the code.
 - 80 character limit.
-- Pointer alignment must be to the right.
+- Pointer alignment must be to the right. Eg: int *p = &x;
 - Return types should be on a seperate line comparted function. Eg:
 ```c
 int
@@ -26,7 +24,8 @@ foo (int foo1, int foo2)
 1) Fork/clone the repository
 2) Create a branch for your changes
 3) Proofread your changes
-4) Open a pull request explaining:  
+4) Format your code with clang-format. (./scripts/format.ps1)
+5) Open a pull request explaining:  
     - What did you change?  
     - Why you changed what you changed?  
     - How will this improve outshell?  

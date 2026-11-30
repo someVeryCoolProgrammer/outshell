@@ -1,8 +1,10 @@
 <!-- Thank you for contributing to this outshell! -->
 
-### What You Changed And Why You Changed What You Changed.
+### What Did You Change 
 
-### Please Include Some Code Snippets. 
+### Why Did You Change What You Changed.
+
+### (optional) Please Include Some Code Snippets. 
 
 ### Check off the following:
 - [] I have read the code that I have written. 
