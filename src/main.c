@@ -3,7 +3,7 @@
 int
 main(void)
 {
-	// outshell's entry point.
+	// Entry point.
 	parser();
 
 	return 0;

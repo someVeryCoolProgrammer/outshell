@@ -6,12 +6,13 @@
 bool
 launch(int argc, char **argv)
 {
-#ifdef _WIN32
 	/* Launch a program.
+	 *
 	 * Returns:
-	 *	true: Is successful.
-	 *	false: If process could not be created. */
+	 *	A boolean value based on if the program was able to launch.
+	 * */
 
+#ifdef _WIN32
 	STARTUPINFO si;
 	PROCESS_INFORMATION pi;
 
@@ -28,14 +29,11 @@ launch(int argc, char **argv)
 		return true;
 		return 0;
 	} else {
-		fprintf(stderr,
-			"\033[31mCould not create process: %s.\n\033[0m",
-			argv[1]);
 		return false;
 		return 1;
 	}
 
-	WaitForSingleObject(pi.hProcess, INFINITE);
+	WaitForSingleObject(pi.hProcess, 0);
 	CloseHandle(pi.hProcess);
 	CloseHandle(pi.hThread);
 #else

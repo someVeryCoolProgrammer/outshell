@@ -7,24 +7,23 @@ int
 token(char *userInput, char *tokens[])
 {
 	/*
-	 * Tokenize input
+	 * Tokenize input.
 	 *
 	 * Args:
-	 *      char *userInput: Command the user typed.
-	 *      char *tokens:    Array of tokenized user input.
-	 *      int  capacity:   Amount of elements inside char *tokens
+	 *      userInput: Command the user typed.
+	 *      tokens:    Array to store tokenized user input.
 	 *
 	 * Returns:
-	 *	int: Amount of tokens.
+	 *	Amount of tokens.
 	 * */
 
 	char *token = strtok(userInput, " ");
 
-	int counter = 0;
+	int i = 0;
 
 	while (token != NULL) {
-		tokens[counter++] = token;
+		tokens[i++] = token;
 		token = strtok(NULL, " ");
 	}
-	return counter;
+	return i;
 }

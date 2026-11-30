@@ -17,7 +17,7 @@
 int
 pwd(int argc, char **argv)
 {
-	// Print the current working directory the user is in.
+	// Print working directory.
 	char path[BUFFER];
 
 	if (argc == 1) {
@@ -102,7 +102,7 @@ echo(int argc, char **argv)
 int
 clear(int argc, char **argv)
 {
-	// Clearn screen.
+	// Clear the screen.
 
 #ifdef _WIN32
 	system("cls");
@@ -118,14 +118,30 @@ clear(int argc, char **argv)
 int
 setEnv(int argc, char **argv)
 {
+	// Set an environment variable.
+
 	if (argc >= 2 && SetEnvironmentVariable(argv[1], argv[2])) {
 		return 0;
 	} else {
 		fprintf(stderr, "\033[31mPlease enter a environment variable "
 				"name and value.\nWhere name is the first "
-				"value and value is the second.\nValue is "
-				"optional.\033[0m\n");
+				"value and value is the second.\n Syntax: \n\t "
+				"env name value\n Note: Make sure not to use = "
+				"to assign a env var.\033[0m\n");
 		return 1;
 	}
+	return 0;
+}
+
+int
+about(int argc, char **argv)
+{
+	// Print information about outshell.
+
+	printf("outshell is a free and open-source shell that is avaiable for "
+	       "both windows and unix based operating systems. It is under the "
+	       "MIT license.\nCopyright someVeryCoolProgrammer 2026 "
+	       "-.\nRepository: "
+	       "https://github.com/someVeryCoolProgrammer/outshell\n");
 	return 0;
 }

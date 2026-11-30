@@ -15,7 +15,7 @@ typedef struct
 } commands;
 
 #define BUFFER 4096
-#define TOKENIZED_USER_INPUT_MAX_LENGTH 64
+#define TOKENIZED_USER_INPUT_MAX_LENGTH 1024
 
 void
 parser(void)
@@ -25,8 +25,9 @@ parser(void)
 
 	char userInput[BUFFER];
 
-	commands cmds[] = {{"pwd", pwd},   {"help", help},   {"cd", cd},
-			   {"echo", echo}, {"clear", clear}, {"env", setEnv}};
+	commands cmds[] = {{"pwd", pwd},    {"help", help},   {"cd", cd},
+			   {"echo", echo},  {"clear", clear}, {"env", setEnv},
+			   {"about", about}};
 
 	int sizeofCmds = sizeof(cmds) / sizeof(cmds[0]);
 
@@ -44,15 +45,6 @@ parser(void)
 
 		bool isFound = false;
 
-		bool program = launch(amountOfTokens, tokens);
-
-		if (program == true) {
-			launch(amountOfTokens, tokens);
-			isFound = true;
-		} else {
-			isFound = false;
-		}
-
 		if (strcmp("exit", userInput) == 0) {
 			isFound = true;
 			isRunning = false;
@@ -63,6 +55,10 @@ parser(void)
 				cmds[i].commands(amountOfTokens, tokens);
 				isFound = true;
 			}
+		}
+
+		if (launch(amountOfTokens, tokens) == true) {
+			isFound = true;
 		}
 
 		if (isFound == false) {
