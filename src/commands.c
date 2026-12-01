@@ -17,7 +17,6 @@
 int
 pwd(int argc, char **argv)
 {
-	// Print working directory.
 	char buf[BUFFER];
 
 	if (argc == 1) {
@@ -41,8 +40,6 @@ pwd(int argc, char **argv)
 int
 help(int argc, char **argv)
 {
-	// Help guide for outshell's commands.
-
 	printf("\npwd: Get the current direcory you're in\n"
 	       "\tFlags\n\t--help: help for command: 'pwd'\n"
 	       "exit   Exit outshell\n"
@@ -57,8 +54,6 @@ help(int argc, char **argv)
 int
 cd(int argc, char **argv)
 {
-	// Change current working directory.
-
 #ifdef _WIN32
 	if (argc == 1) {
 		fprintf(stderr,
@@ -91,8 +86,6 @@ cd(int argc, char **argv)
 int
 echo(int argc, char **argv)
 {
-	// Print something to console.
-
 	for (int i = 1; i < argc; i++) {
 		printf("%s\n", argv[i]);
 	}
@@ -102,8 +95,6 @@ echo(int argc, char **argv)
 int
 clear(int argc, char **argv)
 {
-	// Clear the screen.
-
 #ifdef _WIN32
 	system("cls");
 
@@ -118,8 +109,6 @@ clear(int argc, char **argv)
 int
 setEnv(int argc, char **argv)
 {
-	// Set an environment variable.
-
 	if (argc >= 2 && SetEnvironmentVariable(argv[1], argv[2])) {
 		return 0;
 	} else {
@@ -136,7 +125,6 @@ setEnv(int argc, char **argv)
 int
 about(int argc, char **argv)
 {
-	// Print information about outshell.
 	if (argc > 1) {
 		fprintf(stderr,
 			"\033[31mThis command takes no arguments.\033[0m\n");

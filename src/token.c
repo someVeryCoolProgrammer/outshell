@@ -7,8 +7,6 @@ int
 token(char *userInput, char *tokens[])
 {
 	/*
-	 * Tokenize input.
-	 *
 	 * Args:
 	 *      userInput: Command the user typed.
 	 *      tokens:    Array to store tokenized user input.

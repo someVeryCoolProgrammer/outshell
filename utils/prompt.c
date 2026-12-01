@@ -8,14 +8,14 @@
 #include <unistd.h>
 #endif
 
-#define PATH_MAX_LENGTH 4096
+#define BUFFER 4096
 
 int
 prompt(void)
 {
 	// Displays prompt.
 
-	char path[PATH_MAX_LENGTH];
+	char path[BUFFER];
 
 	if (getCurrentDir(path, sizeof(path))) {
 		fprintf(stderr, "\n\033[31Failed to get current working "

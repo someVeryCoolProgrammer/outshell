@@ -6,9 +6,7 @@
 bool
 launch(int argc, char **argv)
 {
-	/* Launch a program.
-	 *
-	 * Returns:
+	/* Returns:
 	 *	A boolean value based on if the program was able to launch.
 	 * */
 

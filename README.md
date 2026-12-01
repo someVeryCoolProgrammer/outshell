@@ -17,7 +17,6 @@ git clone https://github.com/someVeryCoolProgrammer/outshell.git
 
 cd outshell
 
-# Make bin directory:
 mkdir bin
 
 # Compile outshell on windows:
