@@ -24,7 +24,14 @@ foo (int foo1, int foo2)
 1) Fork/clone the repository
 2) Create a branch for your changes
 3) Proofread your changes
-4) Format your code with clang-format. (./scripts/format.ps1)
+4) Format your code with clang-format.
+```shell
+# Powershell
+./scripts/format.ps1
+
+# Bash
+Bash /scripts/format.sh
+```
 5) Open a pull request explaining:  
     - What did you change?  
     - Why you changed what you changed?  

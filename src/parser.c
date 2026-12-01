@@ -10,7 +10,7 @@
 
 typedef struct
 {
-	char *commandName;
+	const char *commandName;
 	int (*commands)(int argc, char **argv);
 } commands;
 
@@ -57,16 +57,17 @@ parser(void)
 			}
 		}
 
-		if (isFound == true) {
-			continue;		
-		} else if (launch(amountOfTokens, tokens) == true) {
+		if (isFound) {
+			continue;
+		} else if (launch(amountOfTokens, tokens)) {
 			isFound = true;
-		}	
+		}
 
 		if (isFound == false) {
-			fprintf(stderr, "\033[31m'%s' was not found. Type: 'help' for "
-			       "command list.\033[0m\n",
-			       tokens[0]);
+			fprintf(stderr,
+				"\033[31m'%s' was not found. Type: 'help' for "
+				"command list.\033[0m\n",
+				tokens[0]);
 		}
 	}
 }

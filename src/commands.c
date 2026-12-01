@@ -18,15 +18,16 @@ int
 pwd(int argc, char **argv)
 {
 	// Print working directory.
-	char path[BUFFER];
+	char buf[BUFFER];
 
 	if (argc == 1) {
-		getCurrentDir(path, BUFFER);
-		printf("\nPath \n%s\n", path);
+		getCurrentDir(buf, BUFFER);
+		printf("\nPath \n%s\n", buf);
 		return 0;
 	} else if (argc > 1 && strcmp(argv[1], "--help") == 0) {
 		printf("Print the current working directory you're in.\n"
-		       "\tFlags:\n\t\t --help: Help for command: 'pwd'");
+		       "\tFlags:\n\t\t --help: Help for command: 'pwd'\n"
+		       "Usage: 'pwd'\n");
 		return 0;
 	} else {
 		printf("\033[31mFlag: '%s' was not found. 'pwd --help' for "
@@ -43,12 +44,12 @@ help(int argc, char **argv)
 	// Help guide for outshell's commands.
 
 	printf("\npwd: Get the current direcory you're in\n"
-	       "\tFlags:\n\t\t--help: help for command: 'pwd'\n"
-	       "exit:  Exit outshell\n"
-	       "help:  outshell's help guide\n"
-	       "cd:    Change directory\n"
-	       "echo:  Print to console\n"
-	       "clear: Clear the terminal\n");
+	       "\tFlags\n\t--help: help for command: 'pwd'\n"
+	       "exit   Exit outshell\n"
+	       "help   outshell's help guide\n"
+	       "cd     Change directory\n"
+	       "echo   Print to console\n"
+	       "clear  Clear the terminal\n");
 
 	return 0;
 }
@@ -93,7 +94,7 @@ echo(int argc, char **argv)
 	// Print something to console.
 
 	for (int i = 1; i < argc; i++) {
-		printf("%s", argv[i]);
+		printf("%s\n", argv[i]);
 	}
 	return 0;
 }
@@ -133,14 +134,15 @@ setEnv(int argc, char **argv)
 }
 
 int
-about(int argc, char **argv) 
+about(int argc, char **argv)
 {
 	// Print information about outshell.
 	if (argc > 1) {
-		fprintf(stderr, "\033[31mThis command takes no arguments.\033[0m\n");
-		return 1;	
+		fprintf(stderr,
+			"\033[31mThis command takes no arguments.\033[0m\n");
+		return 1;
 	}
-	
+
 	printf("outshell is a free and open-source shell that is avaiable for "
 	       "both windows and unix based operating systems. It is under the "
 	       "MIT license.\nCopyright someVeryCoolProgrammer 2026 "
