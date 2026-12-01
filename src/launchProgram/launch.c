@@ -1,5 +1,10 @@
 #include <stdio.h>
+
+#ifdef _WIN32
 #include <windows.h>
+#else
+#include <stdlib.h>
+#endif
 
 #include "launchProgram/launch.h"
 
@@ -35,7 +40,7 @@ launch(int argc, char **argv)
 	CloseHandle(pi.hProcess);
 	CloseHandle(pi.hThread);
 #else
-	fprintf(stderr, "\033[31mUnix is currently not supported\033[0m\n");
+	printf("outshell cannot launch apps if you are on unix based operating systems.\n");
 	return 1;
 #endif
 	return 0;

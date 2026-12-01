@@ -109,7 +109,8 @@ clear(int argc, char **argv)
 int
 setEnv(int argc, char **argv)
 {
-	if (argc >= 2 && SetEnvironmentVariable(argv[1], argv[2])) {
+#ifdef _WIN32
+	if (SetEnvironmentVariable(argv[1], argv[2])) {
 		return 0;
 	} else {
 		fprintf(stderr, "\033[31mPlease enter a environment variable "
@@ -119,6 +120,18 @@ setEnv(int argc, char **argv)
 				"to assign a env var.\033[0m\n");
 		return 1;
 	}
+#else
+	if (setenv(argv[1], argv[2]) == 0) {
+		return 0;
+	} else {
+		fprintf(stderr, "\033[31mPlease enter a environment variable "
+				"name and value.\nWhere name is the first "
+				"value and value is the second.\n Syntax: \n\t "
+				"env name value\n Note: Make sure not to use = "
+				"to assign a env var.\033[0m\n");
+		return -1;
+	}
+#endif
 	return 0;
 }
 
