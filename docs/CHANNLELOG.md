@@ -1,3 +1,9 @@
+# 1/12/'26 1.0.12
+
+Fixed bugs:
+- Removed ' as a delim.
+- Handled eof
+
 # 30/11/'26 1.0.11
 
 Fixed bug:

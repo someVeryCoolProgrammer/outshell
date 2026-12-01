@@ -15,7 +15,7 @@ token(char *userInput, char *tokens[])
 	 *	Amount of tokens.
 	 * */
 
-	char *token = strtok(userInput, " '");
+	char *token = strtok(userInput, " ");
 
 	int i = 0;
 
