@@ -40,11 +40,18 @@ parser(void)
 
 		fgets(userInput, sizeof(userInput), stdin);
 		userInput[strlen(userInput) - 1] = '\0';
+<<<<<<< Updated upstream
 
 		if (sizeof(userInput) > 4096) {
 			fprintf(stderr, "\033[31mUser input cannot excede a "
 					"length of 4096 characters.\033[0m\n");
 			continue;
+=======
+		
+		if(sizeof(userInput) > 4096) {
+				fprintf(stderr, "\033[31mUser input cannot excede a length of 4096 characters.\033[0m\n");
+				continue;
+>>>>>>> Stashed changes
 		}
 		int amountOfTokens = token(userInput, tokens);
 
