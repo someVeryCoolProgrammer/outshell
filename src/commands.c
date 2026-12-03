@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #include "commands.h"
 #include "token.h"
@@ -121,7 +122,7 @@ setEnv(int argc, char **argv)
 		return 1;
 	}
 #else
-	if (setenv(argv[1], argv[2]) == 0) {
+	if (setenv(argv[1], argv[2], 1) == 0) {
 		return 0;
 	} else {
 		fprintf(stderr, "\033[31mPlease enter a environment variable "
