@@ -1,3 +1,7 @@
+# 3/12/'26 1.0.13
+Fixed bug:
+- Forgot to check if return value is 0 in unix implementation of cd command.
+
 # 1/12/'26 1.0.12
 
 Fixed bugs:
