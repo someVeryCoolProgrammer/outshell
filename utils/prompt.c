@@ -13,8 +13,6 @@
 int
 prompt(void)
 {
-	// Displays prompt.
-
 	char path[BUFFER];
 
 	if (getCurrentDir(path, sizeof(path))) {

@@ -12,8 +12,8 @@ int
 getCurrentDir(char *path, const size_t size)
 {
 	/* Args:
-	 *      char *path:	   Path to where user is.
-	 *      const size_t size: Size of buffer to where path will be stored.
+	 *      path: Path to where user is.
+	 *      size: Size of buffer to where path will be stored.
 	 * */
 #ifdef _WIN32
 	const DWORD len = GetCurrentDirectoryA((DWORD)size, path);

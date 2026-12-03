@@ -20,9 +20,8 @@ typedef struct
 void
 parser(void)
 {
-	/* Reads user input for commands, and calls commands based on user
-	 * input. */
-
+	/* Reads user input and acts according to what user input is. */
+	
 	char userInput[BUFFER];
 
 	commands cmds[] = {{"pwd", pwd},    {"help", help},   {"cd", cd},
@@ -41,7 +40,7 @@ parser(void)
 		fgets(userInput, sizeof(userInput), stdin);
 		userInput[strlen(userInput) - 1] = '\0';
 		
-		if(sizeof(userInput) > BUFFER) {
+		if(sizeof(userInput) > 4096) {
 				fprintf(stderr, "\033[31mUser input cannot excede a length of 4096 characters.\033[0m\n");
 				continue;
 		}
@@ -67,9 +66,9 @@ parser(void)
 			isFound = true;
 		}
 
-		if (isFound == false) {
+		if (!isFound) {
 			fprintf(stderr,
-				"\033[31m'%s' was not found. Type: 'help' for "
+				"\033[31m'%s': was not found. Type: 'help' for "
 				"command list.\033[0m\n",
 				tokens[0]);
 		}
