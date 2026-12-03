@@ -6,7 +6,7 @@
 #include <stdlib.h>
 #endif
 
-#include "launchProgram/launch.h"
+#include <launchProgram/launch.h>
 
 bool
 launch(int argc, char **argv)

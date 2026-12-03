@@ -1,3 +1,4 @@
+CC := gcc
 CPPFLAGS = -Iinclude 
 CFLAGS :=  -Wall -Wextra -Wpedantic -Wconversion -Wshadow
 SRC := src/commands.c src/main.c src/parser.c src/token.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
@@ -8,10 +9,10 @@ SRC := src/commands.c src/main.c src/parser.c src/token.c utils/getCurrentDir.c 
 .PHONY: w u rw ru cleanW cleanU
 
 w:
-	gcc $(CPPFLAGS) $(CFLAGS) $(SRC) -o bin/outshell.exe
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(SRC) -o bin/outshell.exe
 
 u:
-	gcc $(CPPFLAGS) $(CFLAGS) $(SRC) -o bin/outshell 
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(SRC) -o bin/outshell 
 
 rw:
 	./bin/outshell.exe

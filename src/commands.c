@@ -2,10 +2,10 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include "commands.h"
-#include "token.h"
-#include "utils/getCurrentDir.h"
-#include "utils/prompt.h"
+#include <commands.h>
+#include <token.h>
+#include <utils/getCurrentDir.h>
+#include <utils/prompt.h>
 
 #ifdef _WIN32
 #include <windows.h>

@@ -2,11 +2,11 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "commands.h"
-#include "launchProgram/launch.h"
-#include "parser.h"
-#include "token.h"
-#include "utils/prompt.h"
+#include <commands.h>
+#include <launchProgram/launch.h>
+#include <parser.h>
+#include <token.h>
+#include <utils/prompt.h>
 
 typedef struct
 {
