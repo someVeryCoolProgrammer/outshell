@@ -1,26 +1,40 @@
-CPPFLAGS = -Iinclude 
-CFLAGS :=  -Wall -Wextra -Wpedantic -Wconversion -Wshadow
-SRC := src/commands.c src/main.c src/parser.c src/token.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
+CC = gcc
+CPPFLAGS = -Iinclude
+CFLAGS = -Wall -Wextra -Wpedantic -Wconversion -Wshadow
+LDFLAGS =
+LDLIBS =
 
-CFLAGS :=  -Wall -Wextra -Wpedantic -Wconversion -Wshadow
-SRC := src/commands.c src/main.c src/parser.c src/token.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
+SRC = src/commands.c src/main.c src/parser.c src/token.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
+OBJECTS = $(addprefix bin/,$(notdir $(SRC:.c=.o)))
+DEPS = $(OBJECTS:.o=.d)
 
 .PHONY: w u rw ru cleanW cleanU
 
-w:
-	gcc $(CPPFLAGS) $(CFLAGS) $(SRC) -o bin/outshell.exe
+w: bin/outshell.exe
 
-u:
-	gcc $(CPPFLAGS) $(CFLAGS) $(SRC) -o bin/outshell 
+u: bin/outshell
 
-rw:
+bin/outshell.exe: $(OBJECTS)
+	$(CC) $(LDFLAGS) $^ $(LDLIBS) -o $@
+
+bin/outshell: $(OBJECTS)
+	$(CC) $(LDFLAGS) $^ $(LDLIBS) -o $@
+
+$(foreach source,$(SRC),$(eval $(addprefix bin/,$(notdir $(source:.c=.o))): $(source)))
+
+bin/%.o:
+	$(CC) $(CPPFLAGS) $(CFLAGS) -MMD -MP -MF bin/$*.d -c $< -o $@
+
+rw: bin/outshell.exe
 	./bin/outshell.exe
 
-ru:
+ru: bin/outshell
 	./bin/outshell
 
 cleanW:
-	rm bin/outshell.exe
+	$(RM) bin/outshell.exe $(OBJECTS) $(DEPS)
 
 cleanU:
-	rm -rf bin/outshell
+	$(RM) bin/outshell $(OBJECTS) $(DEPS)
+
+-include $(DEPS)
