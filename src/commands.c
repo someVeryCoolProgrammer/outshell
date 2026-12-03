@@ -72,7 +72,7 @@ cd(int argc, char **argv)
 		fprintf(stderr,
 			"\033[31mPlease enter a file or directory.\033[0m\n");
 		return 1;
-	} else if (chdir(argv[1])) {
+	} else if (chdir(argv[1]) == 0) {
 		return 0;
 	} else {
 		fprintf(stderr, "\033[31mNo such directory or file. Try "
