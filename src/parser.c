@@ -15,13 +15,12 @@ typedef struct
 } commands;
 
 #define BUFFER 4096
-#define TOKENIZED_USER_INPUT_MAX_LENGTH 1024
 
 void
 parser(void)
 {
 	/* Reads user input and acts according to what user input is. */
-	
+
 	char userInput[BUFFER];
 
 	commands cmds[] = {{"pwd", pwd},    {"help", help},   {"cd", cd},
@@ -32,17 +31,18 @@ parser(void)
 
 	bool isRunning = true;
 
-	char *tokens[TOKENIZED_USER_INPUT_MAX_LENGTH];
+	char *tokens[BUFFER];
 
 	while (isRunning) {
 		prompt();
 
 		fgets(userInput, sizeof(userInput), stdin);
 		userInput[strlen(userInput) - 1] = '\0';
-		
-		if(sizeof(userInput) > 4096) {
-				fprintf(stderr, "\033[31mUser input cannot excede a length of 4096 characters.\033[0m\n");
-				continue;
+
+		if (sizeof(userInput) > 4096) {
+			fprintf(stderr, "\033[31mUser input cannot excede a "
+					"length of 4096 characters.\033[0m\n");
+			continue;
 		}
 		int amountOfTokens = token(userInput, tokens);
 
@@ -59,10 +59,12 @@ parser(void)
 				isFound = true;
 			}
 		}
-
+		
 		if (isFound) {
 			continue;
-		} else if (launch(amountOfTokens, tokens)) {
+		}
+
+		if (launch(amountOfTokens, tokens)) {
 			isFound = true;
 		}
 

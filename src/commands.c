@@ -47,7 +47,7 @@ help(int argc, char **argv)
 	       "help   outshell's help guide\n"
 	       "cd     Change directory\n"
 	       "echo   Print to console\n"
-	       "clear  Clear the terminal\n");
+	       "clear  Clear the console\n");
 
 	return 0;
 }
@@ -72,7 +72,7 @@ cd(int argc, char **argv)
 	if (argc == 1) {
 		fprintf(stderr,
 			"\033[31mPlease enter a file or directory.\033[0m\n");
-		return 1;
+		return -1;
 	} else if (chdir(argv[1]) == 0) {
 		return 0;
 	} else {
@@ -88,7 +88,7 @@ int
 echo(int argc, char **argv)
 {
 	for (int i = 1; i < argc; i++) {
-		printf("%s\n", argv[i]);
+		printf("%s", argv[i]);
 	}
 	return 0;
 }

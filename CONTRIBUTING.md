@@ -1,7 +1,6 @@
 # outshell's Coding Standards
 
 - Use tabs over spaces that a 8 spaces wide.
-- Use consistent and descriptive names for your variables, functions, parameters, structs, and files/directories. 
 - Use DRY where appropriate.
 - Document all functions somewhat like google style docstrings in python. You never want to state what the function does as that should be done by the name of your function. 
 ```C
@@ -16,47 +15,38 @@ add(int a, int b)
         *     a: The first int the user provides.
         *     b: The second int the user provides.
         * Returns:
-        *     Sum of int a and b. */
+        *     Sum of a and b. */
         return a + b;
 }
 ```
 - Never nest code.
-- All .md files should be all upder-case following snake case for all multi-name files. Eg: FOO_ONE.md  
+- All .md files should be all upder-case following snake case. Eg: FOO_ONE.md  
 - Use cammel case for multi-name functions, structs, files/directories, parameters, variables, etc. Eg: char *fooChar;
-- Ai is allowed.
 - 80 character limit.
 - Pointer alignment must be to the right. Eg: int *p = &x;
-- Return types should be on a seperate line comparted function. Eg:
+- Return types should be on a seperate line comparted function.
 ```c
-int
-foo (int foo1, int foo2)
+void
+foo (int foo, int bar)
 {
-        foo1 = 10010230203402;
-        foo2 = 1;
-
-        printf("This function does something.");
-
-        return 0;
+        int foo = 10010230203402;
+        int bar = 1;
 }
 ```
 
-Keep in mind that most of these are conventions like: "Never nesting code". 
+Keep in mind that most of these are conventions like and some may be enforced by the formatter. Following these will make it easier for other people to read your code, and you will have a higher chance of getting your code accepted. 
 
 # Pull Requests
 
-1) Fork/clone the repository
-2) Create a branch for your changes
-3) Proofread your changes
+1) Fork and clone the repository.
+2) Create a branch for your changes.
+3) Proofread your changes.
 4) Format your code with clang-format.
 ```shell
 # Powershell
 ./scripts/format.ps1
 
 # Bash
-Bash /scripts/format.sh
+bash ./scripts/format.sh
 ```
-5) Open a pull request explaining:  
-    - What did you change?  
-    - Why you changed what you changed?  
-    - How will this improve outshell?  
-    - Will this help users have a better experience with outshell?  
+5) Create a pr. 

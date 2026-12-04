@@ -40,7 +40,8 @@ launch(int argc, char **argv)
 	CloseHandle(pi.hProcess);
 	CloseHandle(pi.hThread);
 #else
-	printf("outshell cannot launch apps if you are on unix based operating systems.\n");
+	printf("outshell cannot launch apps if you are on unix based operating "
+	       "systems.\n");
 	return 1;
 #endif
 	return 0;

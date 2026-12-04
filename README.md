@@ -34,4 +34,4 @@ make ru
 
 # Contributing
 
-To contribute to outshell, start off by reading [outshell's code of conduct](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CODE_OF_CONDUCT.md) and [outshell's contributing policy](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CONTRIBUTING.md). All contributions are greatly appreciated, no matter how big or small they are. 
+To contribute to outshell, start off by reading [outshell's code of conduct](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CODE_OF_CONDUCT.md) and [outshell's contributing policy](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CONTRIBUTING.md). All contributions are greatly appreciated. 
