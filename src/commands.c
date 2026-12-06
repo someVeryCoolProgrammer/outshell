@@ -8,6 +8,7 @@
 #include <utils/prompt.h>
 
 #ifdef _WIN32
+#include <processenv.h>
 #include <windows.h>
 #else
 #include <unistd.h>
@@ -41,14 +42,18 @@ pwd(int argc, char **argv)
 int
 help(int argc, char **argv)
 {
-	printf("\npwd: Get the current direcory you're in\n"
-	       "\tFlags\n\t--help: help for command: 'pwd'\n"
-	       "exit   Exit outshell\n"
-	       "help   outshell's help guide\n"
-	       "cd     Change directory\n"
-	       "echo   Print to console\n"
-	       "clear  Clear the console\n");
-
+	printf("\npwd    Print the current direcory you're in.\n"
+	       "\tFlags:\n\t\t--help: help for command: 'pwd'.\n"
+	       "exit   Exit outshell.\n"
+	       "help   outshell's help guide.\n"
+	       "cd     Change directory.\n"
+	       "echo   Print to console.\n"
+	       "clear  Clear the console.\n"
+	       "env    Set, and list environment variables.\n"
+	       "\tFlags:\n\t\t--ls: List all environment variables.\n"
+	       "\tSyntax:\n\t\tenv <name> <value>. Do not use '=' to asign "
+	       "values.\n"
+	       "about  What outshell is.\n");
 	return 0;
 }
 
@@ -111,25 +116,45 @@ int
 setEnv(int argc, char **argv)
 {
 #ifdef _WIN32
-	if (SetEnvironmentVariable(argv[1], argv[2])) {
-		return 0;
-	} else {
+	if (argv[1] == NULL) {
 		fprintf(stderr, "\033[31mPlease enter a environment variable "
-				"name and value.\nWhere name is the first "
-				"value and value is the second.\n Syntax: \n\t "
-				"env name value\n Note: Make sure not to use = "
-				"to assign a env var.\033[0m\n");
+				"with a name and value.\nSyntax: env <name> "
+				"<value>\033[0m\n"
+				"Note: Make sure not to use = "
+				"to assign a env var.\n");
 		return 1;
+	}	
+	if (argc == 2 && strcmp(argv[1], "--ls") == 0) {
+		char *allEnvVars = GetEnvironmentStringsA();
+
+		if (allEnvVars == NULL) {
+			fprintf(stderr, "GetEnvironmentStrings failed.\n");
+			return 1;
+		}
+
+		char *envVars = allEnvVars;
+
+		while (*envVars) {
+			printf("%s\n", envVars);
+			envVars += strlen(envVars) + 1;
+		}
+
+		FreeEnvironmentStringsA(allEnvVars);
+	}
+
+	if (strcmp(argv[1], "--ls") == 1 &&
+	    SetEnvironmentVariable(argv[1], argv[2])) {
+		return 0;
 	}
 #else
 	if (setenv(argv[1], argv[2], 1) == 0) {
 		return 0;
 	} else {
 		fprintf(stderr, "\033[31mPlease enter a environment variable "
-				"name and value.\nWhere name is the first "
-				"value and value is the second.\n Syntax: \n\t "
-				"env name value\n Note: Make sure not to use = "
-				"to assign a env var.\033[0m\n");
+				"with a name and value.\nSyntax: env <name> "
+				"<value>\033[0m\n"
+				"Note: Make sure not to use = "
+				"to assign a env var.\n");
 		return -1;
 	}
 #endif

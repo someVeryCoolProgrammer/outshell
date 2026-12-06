@@ -59,7 +59,7 @@ parser(void)
 				isFound = true;
 			}
 		}
-		
+
 		if (isFound) {
 			continue;
 		}
