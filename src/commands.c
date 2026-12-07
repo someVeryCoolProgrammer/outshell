@@ -21,21 +21,9 @@ pwd(int argc, char **argv)
 {
 	char buf[BUFFER];
 
-	if (argc == 1) {
-		getCurrentDir(buf, BUFFER);
-		printf("\nPath \n%s\n", buf);
-		return 0;
-	} else if (argc > 1 && strcmp(argv[1], "--help") == 0) {
-		printf("Print the current working directory you're in.\n"
-		       "\tFlags:\n\t\t --help: Help for command: 'pwd'\n"
-		       "Usage: 'pwd'\n");
-		return 0;
-	} else {
-		printf("\033[31mFlag: '%s' was not found. 'pwd --help' for "
-		       "guide on how to use pwd\n\033[0m",
-		       argv[1]);
-		return 0;
-	}
+	getCurrentDir(buf, BUFFER);
+	printf("\nPath \n%s\n", buf);
+	
 	return 0;
 }
 
@@ -43,7 +31,6 @@ int
 help(int argc, char **argv)
 {
 	printf("\npwd    Print the current direcory you're in.\n"
-	       "\tFlags:\n\t\t--help: help for command: 'pwd'.\n"
 	       "exit   Exit outshell.\n"
 	       "help   outshell's help guide.\n"
 	       "cd     Change directory.\n"
@@ -93,6 +80,7 @@ int
 echo(int argc, char **argv)
 {
 	for (int i = 1; i < argc; i++) {
+		// There is no \n here to avoid words being printed on new lines instead of one. 
 		printf("%s", argv[i]);
 	}
 	return 0;
