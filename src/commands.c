@@ -40,7 +40,6 @@ help(int argc, char **argv)
 	       "\tFlags:\n\t\t--ls: List all environment variables.\n"
 	       "\tSyntax:\n\t\tenv <name> <value>. Do not use '=' to asign "
 	       "values.\n"
-	       "about  What outshell is.\n");
 	return 0;
 }
 
@@ -116,7 +115,7 @@ setEnv(int argc, char **argv)
 		char *allEnvVars = GetEnvironmentStringsA();
 
 		if (allEnvVars == NULL) {
-			fprintf(stderr, "GetEnvironmentStrings failed.\n");
+			fprintf(stderr, "\033[31mGetEnvironmentStrings function failed.\033[0m\n");
 			return 1;
 		}
 
@@ -146,22 +145,5 @@ setEnv(int argc, char **argv)
 		return -1;
 	}
 #endif
-	return 0;
-}
-
-int
-about(int argc, char **argv)
-{
-	if (argc > 1) {
-		fprintf(stderr,
-			"\033[31mThis command takes no arguments.\033[0m\n");
-		return 1;
-	}
-
-	printf("outshell is a free and open-source shell that is avaiable for "
-	       "both windows and unix based operating systems. It is under the "
-	       "MIT license.\nCopyright someVeryCoolProgrammer 2026 "
-	       "-.\nRepository: "
-	       "https://github.com/someVeryCoolProgrammer/outshell\n");
 	return 0;
 }
