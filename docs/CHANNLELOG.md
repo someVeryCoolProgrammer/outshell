@@ -1,4 +1,11 @@
+# 8/12/'26 1.0.13
+
+Fixed bugs:
+- Added ');' to a printf statement that didn't have it.
+- Removed command about completely.
+
 # 3/12/'26 1.0.13
+
 Fixed bug:
 - Forgot to check if return value is 0 in unix implementation of cd command.
 

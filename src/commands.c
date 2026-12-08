@@ -39,7 +39,7 @@ help(int argc, char **argv)
 	       "env    Set, and list environment variables.\n"
 	       "\tFlags:\n\t\t--ls: List all environment variables.\n"
 	       "\tSyntax:\n\t\tenv <name> <value>. Do not use '=' to asign "
-	       "values.\n"
+	       "values.\n");
 	return 0;
 }
 
@@ -111,7 +111,7 @@ setEnv(int argc, char **argv)
 				"to assign a env var.\n");
 		return 1;
 	}	
-	if (argc == 2 && strcmp(argv[1], "--ls") == 0) {
+	if (strcmp(argv[1], "--ls") == 0) {
 		char *allEnvVars = GetEnvironmentStringsA();
 
 		if (allEnvVars == NULL) {
