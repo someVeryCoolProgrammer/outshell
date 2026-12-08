@@ -23,8 +23,8 @@ parser(void)
 
 	char userInput[BUFFER];
 
-	commands cmds[] = {{"pwd", pwd},    {"help", help},   {"cd", cd},
-			   {"echo", echo},  {"clear", clear}, {"env", setEnv}};
+	commands cmds[] = {{"pwd", pwd},   {"help", help},   {"cd", cd},
+			   {"echo", echo}, {"clear", clear}, {"env", env}};
 
 	int sizeofCmds = sizeof(cmds) / sizeof(cmds[0]);
 

@@ -6,6 +6,6 @@ int help (int argc, char **argv);
 int cd (int argc, char **argv);
 int echo (int argc, char **argv);
 int clear (int argc, char **argv);
-int setEnv (int argc, char **argv);
+int env (int argc, char **argv);
 
 #endif

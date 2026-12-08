@@ -19,11 +19,11 @@
 int
 pwd(int argc, char **argv)
 {
-	char buf[BUFFER];
+	char path[BUFFER];
 
-	getCurrentDir(buf, BUFFER);
-	printf("\nPath \n%s\n", buf);
-	
+	getCurrentDir(path, BUFFER);
+	printf("\nPath:\n\t%s\n", path);
+
 	return 0;
 }
 
@@ -51,7 +51,9 @@ cd(int argc, char **argv)
 		fprintf(stderr,
 			"\033[31mPlease enter a file or directory.\033[0m\n");
 		return 1;
-	} else if (SetCurrentDirectoryA(argv[1])) {
+	}
+
+	if (SetCurrentDirectoryA(argv[1])) {
 		return 0;
 	} else {
 		fprintf(stderr, "\033[31mNo such directory or file. Try "
@@ -64,7 +66,9 @@ cd(int argc, char **argv)
 		fprintf(stderr,
 			"\033[31mPlease enter a file or directory.\033[0m\n");
 		return -1;
-	} else if (chdir(argv[1]) == 0) {
+	}
+
+	if (chdir(argv[1]) == 0) {
 		return 0;
 	} else {
 		fprintf(stderr, "\033[31mNo such directory or file. Try "
@@ -79,7 +83,8 @@ int
 echo(int argc, char **argv)
 {
 	for (int i = 1; i < argc; i++) {
-		// There is no \n here to avoid words being printed on new lines instead of one. 
+		// There is no \n here to avoid words being printed on new lines
+		// instead of one.
 		printf("%s", argv[i]);
 	}
 	return 0;
@@ -100,7 +105,7 @@ clear(int argc, char **argv)
 }
 
 int
-setEnv(int argc, char **argv)
+env(int argc, char **argv)
 {
 #ifdef _WIN32
 	if (argv[1] == NULL) {
@@ -110,12 +115,13 @@ setEnv(int argc, char **argv)
 				"Note: Make sure not to use = "
 				"to assign a env var.\n");
 		return 1;
-	}	
+	}
 	if (strcmp(argv[1], "--ls") == 0) {
 		char *allEnvVars = GetEnvironmentStringsA();
 
 		if (allEnvVars == NULL) {
-			fprintf(stderr, "\033[31mGetEnvironmentStrings function failed.\033[0m\n");
+			fprintf(stderr, "\033[31mGetEnvironmentStrings "
+					"function failed.\033[0m\n");
 			return 1;
 		}
 
