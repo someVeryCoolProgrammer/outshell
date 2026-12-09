@@ -53,11 +53,11 @@ cd(int argc, char **argv)
 		return 1;
 	}
 
-	if (SetCurrentDirectoryA(argv[1])) {
+	if (SetCurrentDirectoryA(argv[1]) != 0) {
 		return 0;
 	} else {
 		fprintf(stderr, "\033[31mNo such directory or file. Try "
-				"absoloute path.\033[0m\n");
+				"absoloute path and check spelling.\033[0m\n");
 		return 1;
 	}
 #else
@@ -136,7 +136,7 @@ env(int argc, char **argv)
 	}
 
 	if (strcmp(argv[1], "--ls") == 1 &&
-	    SetEnvironmentVariable(argv[1], argv[2])) {
+	    SetEnvironmentVariable(argv[1], argv[2]) != 0) {
 		return 0;
 	}
 #else

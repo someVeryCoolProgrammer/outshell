@@ -10,8 +10,8 @@
 
 typedef struct
 {
-	const char *commandName;
 	int (*commands)(int argc, char **argv);
+	const char *commandName;
 } commands;
 
 #define BUFFER 4096
@@ -23,16 +23,16 @@ parser(void)
 
 	char userInput[BUFFER];
 
-	commands cmds[] = {{"pwd", pwd},   {"help", help},   {"cd", cd},
-			   {"echo", echo}, {"clear", clear}, {"env", env}};
+	commands cmds[] = {{pwd, "pwd"},   {help, "help"},   {cd, "cd"},
+			   {echo, "echo"}, {clear, "clear"}, {env, "env"}};
 
 	int sizeofCmds = sizeof(cmds) / sizeof(cmds[0]);
 
-	bool isRunning = true;
+	bool running = true;
 
 	char *tokens[BUFFER];
 
-	while (isRunning) {
+	while (running) {
 		prompt();
 
 		fgets(userInput, sizeof(userInput), stdin);
@@ -45,29 +45,29 @@ parser(void)
 		}
 		int amountOfTokens = token(userInput, tokens);
 
-		bool isFound = false;
+		bool found = false;
 
 		if (strcmp("exit", userInput) == 0) {
-			isFound = true;
-			isRunning = false;
+			found = true;
+			running = false;
 		}
 
 		for (int i = 0; i < sizeofCmds; i++) {
 			if (strcmp(cmds[i].commandName, tokens[0]) == 0) {
 				cmds[i].commands(amountOfTokens, tokens);
-				isFound = true;
+				found = true;
 			}
 		}
 
-		if (isFound) {
+		if (found) {
 			continue;
 		}
 
 		if (launch(amountOfTokens, tokens)) {
-			isFound = true;
+			found = true;
 		}
 
-		if (!isFound) {
+		if (!found) {
 			fprintf(stderr,
 				"\033[31m'%s': was not found. Type: 'help' for "
 				"command list.\033[0m\n",
