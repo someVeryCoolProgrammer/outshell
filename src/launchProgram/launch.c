@@ -24,16 +24,14 @@ launch(int argc, char **argv)
 	ZeroMemory(&pi, sizeof(pi));
 
 	if (argc == 0) {
-		return 1;
+		return false;
 	}
 
 	if (CreateProcess(NULL, argv[0], NULL, NULL, false, 0, NULL, NULL, &si,
 			  &pi)) {
 		return true;
-		return 0;
 	} else {
 		return false;
-		return 1;
 	}
 
 	WaitForSingleObject(pi.hProcess, 0);
@@ -42,7 +40,7 @@ launch(int argc, char **argv)
 #else
 	printf("outshell cannot launch apps if you are on unix based operating "
 	       "systems.\n");
-	return 1;
+	return false;
 #endif
 	return 0;
 }

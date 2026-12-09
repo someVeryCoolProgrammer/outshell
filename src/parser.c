@@ -35,15 +35,17 @@ parser(void)
 	while (running) {
 		prompt();
 
-		fgets(userInput, sizeof(userInput), stdin);
-		userInput[strlen(userInput) - 1] = '\0';
-
-		if (sizeof(userInput) > 4096) {
-			fprintf(stderr, "\033[31mUser input cannot excede a "
-					"length of 4096 characters.\033[0m\n");
+		if(fgets(userInput, sizeof(userInput), stdin) == NULL) {
+			continue;
+		} else {
+			userInput[strlen(userInput) - 1] = '\0';
+		}
+		
+		if(strlen(userInput) == 0) {
 			continue;
 		}
-		int amountOfTokens = token(userInput, tokens);
+
+		int argc = token(userInput, tokens);
 
 		bool found = false;
 
@@ -54,23 +56,20 @@ parser(void)
 
 		for (int i = 0; i < sizeofCmds; i++) {
 			if (strcmp(cmds[i].commandName, tokens[0]) == 0) {
-				cmds[i].commands(amountOfTokens, tokens);
+				cmds[i].commands(argc, tokens);
 				found = true;
 			}
+			continue;	
 		}
-
-		if (found) {
-			continue;
-		}
-
-		if (launch(amountOfTokens, tokens)) {
+		
+		if (launch(argc, tokens)) {
 			found = true;
 		}
 
 		if (!found) {
 			fprintf(stderr,
-				"\033[31m'%s': was not found. Type: 'help' for "
-				"command list.\033[0m\n",
+				"\033[31m%s: was not found as a command or executable. Type: help for "
+				"command list. Double check spelling.\033[0m\n",
 				tokens[0]);
 		}
 	}
