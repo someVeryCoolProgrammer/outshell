@@ -35,7 +35,7 @@ parser(void)
 	while (running) {
 		prompt();
 
-		if(fgets(userInput, sizeof(userInput), stdin) == NULL) {
+		if (fgets(userInput, sizeof(userInput), stdin) == NULL) {
 			continue;
 		} else {
 			userInput[strlen(userInput) - 1] = '\0';
