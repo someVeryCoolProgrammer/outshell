@@ -1,3 +1,10 @@
+# 10/12/'26 1.0.15
+
+## Fixed bugs:
+- Added check to see if user input is more than buffer size.
+- Added missing brace for setting an environment variable windows. 
+- Handle edge case where program was not able to launch.
+
 # 8/12/'26 1.0.14
 
 Fixed bugs:

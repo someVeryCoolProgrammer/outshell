@@ -55,11 +55,11 @@ cd(int argc, char **argv)
 
 	if (SetCurrentDirectoryA(argv[1]) != 0) {
 		return 0;
-	} else {
-		fprintf(stderr, "\033[31mNo such directory or file. Try "
-				"absoloute path and check spelling.\033[0m\n");
-		return 1;
-	}
+	} 
+	
+	fprintf(stderr, "\033[31mNo such directory or file. Try "
+		"absoloute path and check spelling.\033[0m\n");
+	return 1;
 #else
 
 	if (argc == 1) {
@@ -70,12 +70,11 @@ cd(int argc, char **argv)
 
 	if (chdir(argv[1]) == 0) {
 		return 0;
-	} else {
-		fprintf(stderr, "\033[31mNo such directory or file. Try "
-				"absoloute path.\033[0m");
-		return -1;
-	}
-
+	} 
+	
+	fprintf(stderr, "\033[31mNo such directory or file. Try "
+			"absoloute path.\033[0m");
+	return -1;
 #endif
 }
 
@@ -87,6 +86,10 @@ echo(int argc, char **argv)
 		// instead of one.
 		printf("%s", argv[i]);
 	}
+
+	// This is here so there is space between output for the echo command and the prompt. 
+	printf("\n");
+	
 	return 0;
 }
 
@@ -116,7 +119,7 @@ env(int argc, char **argv)
 				"to assign a env var.\n");
 		return 1;
 	}
-	
+
 	if (strcmp(argv[1], "--ls") == 0) {
 		char *allEnvVars = GetEnvironmentStringsA();
 
@@ -137,7 +140,7 @@ env(int argc, char **argv)
 	}
 
 	if ((argv[1] == NULL &&
-	    SetEnvironmentVariable(argv[1], argv[2]) != 0) {
+	     SetEnvironmentVariable(argv[1], argv[2]) != 0)) {
 		return 0;
 	}
 #else
@@ -152,8 +155,8 @@ env(int argc, char **argv)
 
 	if (setenv(argv[1], argv[2], 1) == 0) {
 		return 0;
-	} 
-	
+	}
+
 	if (strcmp(argv[1], "--ls") == 0) {
 		extern char **environ;
 
@@ -163,6 +166,7 @@ env(int argc, char **argv)
 			printf("%s\n", environ);
 			environ += strlen(environ) + 1;
 		}
+		return 0;		
 	}
 
 #endif

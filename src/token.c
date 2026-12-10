@@ -8,7 +8,7 @@ token(char *userInput, char *tokens[])
 {
 	/*
 	 * Args:
-	 *      userInput: Command the user typed.
+	 *      userInput: Contents of what the user typed.
 	 *      tokens:    Array to store tokenized user input.
 	 *
 	 * Returns:
@@ -17,11 +17,11 @@ token(char *userInput, char *tokens[])
 
 	char *token = strtok(userInput, " ");
 
-	int i = 0;
+	int amoundOfTokens = 0;
 
 	while (token != NULL) {
-		tokens[i++] = token;
+		tokens[amoundOfTokens++] = token;
 		token = strtok(NULL, " ");
 	}
-	return i;
+	return amoundOfTokens;
 }

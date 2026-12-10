@@ -13,6 +13,8 @@ launch(int argc, char **argv)
 {
 	/* Returns:
 	 *	A boolean value based on if the program was able to launch.
+	 *	true  = Was able to launch.
+	 *	false = Was not about to launch.
 	 * */
 
 #ifdef _WIN32
@@ -31,14 +33,16 @@ launch(int argc, char **argv)
 			  &pi)) {
 		return true;
 	} else {
-		return false;
+		fprintf(stderr, "\033[31mFailed to launch program. Try restarting outshell.\033[0m\n");	
+
+		return false;	
 	}
 
 	WaitForSingleObject(pi.hProcess, 0);
 	CloseHandle(pi.hProcess);
 	CloseHandle(pi.hThread);
 #else
-	printf("outshell cannot launch apps if you are on unix based operating "
+	fprintf(stderr, "outshell cannot launch apps if you are on unix based operating "
 	       "systems.\n");
 	return false;
 #endif
