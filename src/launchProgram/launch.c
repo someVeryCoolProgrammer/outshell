@@ -13,8 +13,8 @@ launch(int argc, char **argv)
 {
 	/* Returns:
 	 *	A boolean value based on if the program was able to launch.
-	 *	true  = Was able to launch.
-	 *	false = Was not about to launch.
+	 *	true  = Program was able to launch.
+	 *	false = Program was not about to launch or is not a program.
 	 * */
 
 #ifdef _WIN32
@@ -29,18 +29,24 @@ launch(int argc, char **argv)
 		return false;
 	}
 
-	if (CreateProcess(NULL, argv[0], NULL, NULL, false, 0, NULL, NULL, &si,
-			  &pi)) {
-		return true;
+	if (CreateProcessA(NULL, argv[0], NULL, NULL, false, 0, NULL, NULL, &si,
+			  &pi) != 0) {
+		
+		WaitForSingleObject(pi.hProcess, INFINITE);
+		CloseHandle(pi.hProcess);
+		CloseHandle(pi.hThread);
+		
+		if (WaitForSingleObject(pi.hProcess, 0)) {
+			return true;
+		}
 	} else {
 		fprintf(stderr, "\033[31mFailed to launch program. Try restarting outshell.\033[0m\n");	
 
+		CloseHandle(pi.hProcess);
+		CloseHandle(pi.hThread);
+	
 		return false;	
 	}
-
-	WaitForSingleObject(pi.hProcess, 0);
-	CloseHandle(pi.hProcess);
-	CloseHandle(pi.hThread);
 #else
 	fprintf(stderr, "outshell cannot launch apps if you are on unix based operating "
 	       "systems.\n");

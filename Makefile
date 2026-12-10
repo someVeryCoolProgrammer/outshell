@@ -3,9 +3,6 @@ CPPFLAGS := -Iinclude
 CFLAGS :=  -std=c23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
 SRC := src/commands.c src/main.c src/parser.c src/token.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
 
-CFLAGS :=  -Wall -Wextra -Wpedantic -Wconversion -Wshadow
-SRC := src/commands.c src/main.c src/parser.c src/token.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
-
 .PHONY: w u rw ru cleanW cleanU
 
 w:

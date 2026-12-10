@@ -111,7 +111,7 @@ int
 env(int argc, char **argv)
 {
 #ifdef _WIN32
-	if (argv[1] == NULL) {
+	if (argc == 1) {
 		fprintf(stderr, "\033[31mPlease enter a environment variable "
 				"with a name and value.\nSyntax: env <name> "
 				"<value>\033[0m\n"
@@ -139,8 +139,7 @@ env(int argc, char **argv)
 		FreeEnvironmentStringsA(allEnvVars);
 	}
 
-	if ((argv[1] == NULL &&
-	     SetEnvironmentVariable(argv[1], argv[2]) != 0)) {
+	if (SetEnvironmentVariable(argv[1], argv[2]) != 0) {
 		return 0;
 	}
 #else
@@ -153,22 +152,22 @@ env(int argc, char **argv)
 		return 1;
 	}
 
-	if (setenv(argv[1], argv[2], 1) == 0) {
-		return 0;
-	}
-
 	if (strcmp(argv[1], "--ls") == 0) {
 		extern char **environ;
-
+	
+		char allEnvVarsUnix[BUFFER];
+		
 		environ = allEnvVarsUnix;
 
 		while (*environ) {
 			printf("%s\n", environ);
 			environ += strlen(environ) + 1;
 		}
-		return 0;		
 	}
 
+	if (setenv(argv[1], argv[2], 1) == 0) {
+		return 0;
+	}
 #endif
 	return 0;
 }

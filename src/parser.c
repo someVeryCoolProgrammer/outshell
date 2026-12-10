@@ -43,11 +43,7 @@ parser(void)
 
 		if (strlen(userInput) == 0) {
 			continue;
-		} else if (strlen(userInput) > BUFFER) {
-			fprintf(stderr, "\033[0mYour input was too long and "
-					"was not executed. Please make it less "
-					"than 4096 characters.\033[0m\n");
-		}
+		} 
 
 		int argc = token(userInput, tokens);
 
@@ -65,7 +61,7 @@ parser(void)
 		}
 
 		if (launch(argc, tokens)) {
-			continue;
+			found = true;
 		}
 		
 		if (!found) {

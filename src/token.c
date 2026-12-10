@@ -23,5 +23,6 @@ token(char *userInput, char *tokens[])
 		tokens[amoundOfTokens++] = token;
 		token = strtok(NULL, " ");
 	}
+
 	return amoundOfTokens;
 }
