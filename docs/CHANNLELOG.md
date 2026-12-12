@@ -1,7 +1,7 @@
 # 12/12/'26 1.0.18
 
 ### Fixed Bugs:
-- Fixed windows program launching. 
+- Windows program launching. 
 
 # 12/12/'26 1.0.17
 

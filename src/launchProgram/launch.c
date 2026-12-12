@@ -30,15 +30,15 @@ launch(int argc, char **argv)
 	userInput[0] = '\0';
 
 	for (int i = 0; i < argc; i++) {
-		strcat(strcat(userInput, " "), argv[i]);	
-	}	
+		strcat(strcat(userInput, " "), argv[i]);
+	}
 
 	for (size_t i = 0; i < strlen(userInput); i++) {
 		if (i == 0) {
-			userInput[0] = userInput[i + 1]; 
-		}	
-		
-		userInput[i] = userInput[i + 1];	
+			userInput[0] = userInput[i + 1];
+		}
+
+		userInput[i] = userInput[i + 1];
 	}
 
 	if (CreateProcessA(NULL, userInput, NULL, NULL, false, 0, NULL, NULL,

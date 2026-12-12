@@ -113,8 +113,6 @@ clear(int argc, char **argv)
 #endif
 }
 
-extern char **environ;
-
 int
 env(int argc, char **argv)
 {
@@ -144,7 +142,7 @@ env(int argc, char **argv)
 			envVars += strlen(envVars) + 1;
 		}
 		FreeEnvironmentStringsA(allEnvVars);
-		
+
 		return 0;
 	}
 
@@ -152,6 +150,7 @@ env(int argc, char **argv)
 		return 0;
 	}
 #else
+	extern char **environ;
 	if (argv[1] == NULL) {
 		fprintf(stderr, "\033[31mPlease enter a environment variable "
 				"with a name and value.\nSyntax: env <name> "
@@ -162,9 +161,9 @@ env(int argc, char **argv)
 	}
 
 	if (strcmp(argv[1], "--ls") == 0) {
-	
+
 		for (char **env = environ; *env; env++) {
-			printf("%s\n", *env);	
+			printf("%s\n", *env);
 		}
 		return 0;
 	}
