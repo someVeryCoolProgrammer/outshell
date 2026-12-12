@@ -17,19 +17,9 @@ git clone https://github.com/someVeryCoolProgrammer/outshell.git
 
 cd outshell
 
-mkdir bin
+make
 
-# Compile outshell on windows:
-make w
-
-# Compile outshell on unix based operating systems:
-make u
-
-# Run outshell on windows:
-make rw
-
-# Run outshell on unix based operating systems:
-make ru
+make run
 ```
 
 # Contributing
