@@ -3,7 +3,7 @@ CPPFLAGS := -Iinclude
 CFLAGS :=  -std=c23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
 SRC := src/commands.c src/main.c src/parser.c src/token.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
 
-.PHONY: w u rw ru cleanW cleanU
+.PHONY: w u rw ru
 
 w:
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SRC) -o bin\outshell.exe

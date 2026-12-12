@@ -1,3 +1,11 @@
+# 12/12/'26 1.0.16
+
+### Fixed Bugs:
+- Removed cleanW and cleanU from .PHONY in Makefile. 
+- Added return statements for env --ls on both unix and windows. 
+- Added a space so echo commands formats user input properly. 
+- Fixed env --ls for unix. 
+
 # 10/12/'26 1.0.15
 
 ## Fixed bugs:

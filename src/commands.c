@@ -89,10 +89,10 @@ echo(int argc, char **argv)
 	for (int i = 1; i < argc; i++) {
 		// There is no \n here to avoid words being printed on new lines
 		// instead of one.
-		printf("%s", argv[i]);
+		printf("%s ", argv[i]);
 	}
 
-	// This is here so there is space between output for the echo command
+	// This is here so there is newline between output for the echo command
 	// and the prompt.
 	printf("\n");
 
@@ -112,6 +112,8 @@ clear(int argc, char **argv)
 	return 0;
 #endif
 }
+
+extern char **environ;
 
 int
 env(int argc, char **argv)
@@ -141,8 +143,9 @@ env(int argc, char **argv)
 			printf("%s\n", envVars);
 			envVars += strlen(envVars) + 1;
 		}
-
 		FreeEnvironmentStringsA(allEnvVars);
+		
+		return 0;
 	}
 
 	if (SetEnvironmentVariable(argv[1], argv[2]) != 0) {
@@ -159,16 +162,11 @@ env(int argc, char **argv)
 	}
 
 	if (strcmp(argv[1], "--ls") == 0) {
-		extern char **environ;
-
-		char allEnvVarsUnix[BUFFER];
-
-		environ = allEnvVarsUnix;
-
-		while (*environ) {
-			printf("%s\n", environ);
-			environ += strlen(environ) + 1;
+	
+		for (char **env = environ; *env; env++ {
+			printf("%s\n", *env);	
 		}
+		return 0;
 	}
 
 	if (setenv(argv[1], argv[2], 1) == 0) {
