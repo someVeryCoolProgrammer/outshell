@@ -1,9 +1,7 @@
 # Reporting A Vulnerability
 
-If you discover a vulnerability, you may report it through:
-- [GitHub's private vulnerability reporting](https://github.com/someVeryCoolProgrammer/outshell/security/advisories/new)
-
-All other methods are not supported.
+Please report all vulnerabilities through: [gitHub's private vulnerability reporting](https://github.com/someVeryCoolProgrammer/outshell/security/advisories/new)
+You are not to report it through any other method.
 
 Please include:
 
@@ -11,6 +9,6 @@ Please include:
 - Steps to reproduce it
 - Version 
 
-# Versions 
+# Supported Versions 
 
 All versions >= 1.0.0 are supported for security patches. 

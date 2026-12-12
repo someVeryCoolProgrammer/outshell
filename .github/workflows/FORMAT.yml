@@ -16,6 +16,6 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y clang-format
 
-      - name: Run clang-format 
+      - name: Run .clang-format 
         shell: bash 
         run: bash ./scripts/format.sh 

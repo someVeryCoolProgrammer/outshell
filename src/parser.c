@@ -12,26 +12,21 @@ typedef struct
 {
 	int (*commands)(int argc, char **argv);
 	const char *commandName;
-} commands;
-
-#define BUFFER 4096
+} Commands;
 
 void
 parser(void)
 {
-	/* Reads user input and acts according to what user input is. */
+	Commands commands[] = {{pwd, "pwd"},   {help, "help"},	 {cd, "cd"},
+			       {echo, "echo"}, {clear, "clear"}, {env, "env"}};
 
-
-	commands cmds[] = {{pwd, "pwd"},   {help, "help"},   {cd, "cd"},
-			   {echo, "echo"}, {clear, "clear"}, {env, "env"}};
+	const int BUFFER = 4096;
 
 	char *tokens[BUFFER];
 	char userInput[BUFFER];
 
-	int sizeofCmds = sizeof(cmds) / sizeof(cmds[0]);
-
 	bool running = true;
-	
+
 	while (running) {
 		prompt();
 
@@ -43,33 +38,36 @@ parser(void)
 
 		if (strlen(userInput) == 0) {
 			continue;
-		} 
+		}
 
-		int argc = token(userInput, tokens);
+		const int AMOUNTOFTOKENS = token(userInput, tokens);
+		const int AMOUNTOFCOMMANDS =
+		    sizeof(commands) / sizeof(commands[0]);
 
 		bool found = false;
 
 		if (strcmp("exit", userInput) == 0) {
+			found = true;
 			break;
 		}
 
-		for (int i = 0; i < sizeofCmds; i++) {
-			if (strcmp(cmds[i].commandName, tokens[0]) == 0) {
-				cmds[i].commands(argc, tokens);
+		for (int i = 0; i < AMOUNTOFCOMMANDS; i++) {
+			if (strcmp(commands[i].commandName, tokens[0]) == 0) {
+				commands[i].commands(AMOUNTOFTOKENS, tokens);
 				found = true;
+				break;
 			}
 		}
 
-		if (launch(argc, tokens)) {
+		if (!found && launch(AMOUNTOFTOKENS, tokens)) {
 			found = true;
 		}
-		
+
 		if (!found) {
 			fprintf(stderr,
-				"\033[31m%s: was not found as a command or "
-				"executable. Type: help for "
-				"command list and/or double check "
-				"spelling.\033[0m\n",
+				"\033[31m%s: was not found as a command, "
+				"or executable. Type help for command list and "
+				"double check spelling.\033[0m\n",
 				tokens[0]);
 		}
 	}

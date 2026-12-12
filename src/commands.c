@@ -21,7 +21,12 @@ pwd(int argc, char **argv)
 {
 	char path[BUFFER];
 
-	getCurrentDir(path, BUFFER);
+	const long unsigned int MAXPATHSIZE = 4096;
+
+	if (getCurrentDir(path, MAXPATHSIZE) == 1) {
+		fprintf(stderr, "\033[31mFailed to get current directory. Try "
+				"restarting outshell.\033[0m\n");
+	}
 	printf("\nPath:\n\t%s\n", path);
 
 	return 0;
@@ -55,10 +60,10 @@ cd(int argc, char **argv)
 
 	if (SetCurrentDirectoryA(argv[1]) != 0) {
 		return 0;
-	} 
-	
+	}
+
 	fprintf(stderr, "\033[31mNo such directory or file. Try "
-		"absoloute path and check spelling.\033[0m\n");
+			"absoloute path and check spelling.\033[0m\n");
 	return 1;
 #else
 
@@ -70,8 +75,8 @@ cd(int argc, char **argv)
 
 	if (chdir(argv[1]) == 0) {
 		return 0;
-	} 
-	
+	}
+
 	fprintf(stderr, "\033[31mNo such directory or file. Try "
 			"absoloute path.\033[0m");
 	return -1;
@@ -87,9 +92,10 @@ echo(int argc, char **argv)
 		printf("%s", argv[i]);
 	}
 
-	// This is here so there is space between output for the echo command and the prompt. 
+	// This is here so there is space between output for the echo command
+	// and the prompt.
 	printf("\n");
-	
+
 	return 0;
 }
 
@@ -154,9 +160,9 @@ env(int argc, char **argv)
 
 	if (strcmp(argv[1], "--ls") == 0) {
 		extern char **environ;
-	
+
 		char allEnvVarsUnix[BUFFER];
-		
+
 		environ = allEnvVarsUnix;
 
 		while (*environ) {

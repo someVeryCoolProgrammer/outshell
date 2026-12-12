@@ -9,20 +9,16 @@
 #endif
 
 int
-getCurrentDir(char *path, const size_t size)
+getCurrentDir(char *path, const long unsigned int BUFFERSIZE)
 {
-	/* Args:
-	 *      path: Path to where user is.
-	 *      size: Size of buffer to where path will be stored.
-	 * */
 #ifdef _WIN32
-	const DWORD len = GetCurrentDirectoryA((DWORD)size, path);
-
-	if (len == 0 || len > size) {
-		return 1;
+	if (GetCurrentDirectoryA(BUFFERSIZE, path) != 0) {
+		return 0;
 	}
+	return 1;
+
 #else
-	if (!getcwd(path, size)) {
+	if (!getcwd(path, BUFFERSIZE)) {
 		return 1;
 	}
 #endif

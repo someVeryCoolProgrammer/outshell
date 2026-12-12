@@ -4,7 +4,9 @@
 
 ### Why Did You Change What You Changed.
 
-### (optional) Please Include Some Code Snippets. 
+### (Optional) Please Include Some Code Snippets. 
+
+### (Optional) Anything Else You Would Like To Share? 
 
 ### Check off the following:
 - [] I have read the code that I have written. 
