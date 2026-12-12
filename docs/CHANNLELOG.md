@@ -1,3 +1,8 @@
+# 12/12/'26 1.0.18
+
+### Fixed Bugs:
+- Fixed windows program launching. 
+
 # 12/12/'26 1.0.17
 
 ### Fixed Bugs:
@@ -14,7 +19,7 @@
 
 # 10/12/'26 1.0.15
 
-## Fixed bugs:
+### Fixed bugs:
 - Added check to see if user input is more than buffer size.
 - Added missing brace for setting an environment variable windows. 
 - Handle edge case where program was not able to launch.

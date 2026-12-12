@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -23,7 +24,24 @@ launch(int argc, char **argv)
 		return false;
 	}
 
-	if (CreateProcessA(NULL, argv[0], NULL, NULL, false, 0, NULL, NULL,
+	const int BUFFER = 4096;
+
+	char userInput[BUFFER];
+	userInput[0] = '\0';
+
+	for (int i = 0; i < argc; i++) {
+		strcat(strcat(userInput, " "), argv[i]);	
+	}	
+
+	for (size_t i = 0; i < strlen(userInput); i++) {
+		if (i == 0) {
+			userInput[0] = userInput[i + 1]; 
+		}	
+		
+		userInput[i] = userInput[i + 1];	
+	}
+
+	if (CreateProcessA(NULL, userInput, NULL, NULL, false, 0, NULL, NULL,
 			   &startUpInfo, &processInfo) != 0) {
 
 		WaitForSingleObject(processInfo.hProcess, INFINITE);
