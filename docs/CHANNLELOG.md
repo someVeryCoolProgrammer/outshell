@@ -1,3 +1,9 @@
+# 12/12/'26 1.0.17
+
+### Fixed Bugs:
+- Fixed target for compilation on unix.
+- Fixed for-loop syntax for command env --ls unix. 
+
 # 12/12/'26 1.0.16
 
 ### Fixed Bugs:

@@ -19,7 +19,7 @@ clean:
 else
 all:
 	mkdir -p bin 
-	$(CC) $(CPPFLAGS) $(CFLAGS) $(SRC) -o bin/*
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(SRC) -o bin/outshell
 	
 run:
 	./bin/outshell

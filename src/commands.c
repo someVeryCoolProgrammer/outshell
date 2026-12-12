@@ -163,7 +163,7 @@ env(int argc, char **argv)
 
 	if (strcmp(argv[1], "--ls") == 0) {
 	
-		for (char **env = environ; *env; env++ {
+		for (char **env = environ; *env; env++) {
 			printf("%s\n", *env);	
 		}
 		return 0;
