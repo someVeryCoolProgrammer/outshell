@@ -1,6 +1,6 @@
 #include <parser.h>
 
-void
+int
 main(void)
 {
 	parser();

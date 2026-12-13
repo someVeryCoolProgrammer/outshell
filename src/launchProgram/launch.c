@@ -20,12 +20,10 @@ launch(int argc, char **argv)
 	ZeroMemory(&startUpInfo, sizeof(startUpInfo));
 	startUpInfo.cb = sizeof(startUpInfo);
 	ZeroMemory(&processInfo, sizeof(processInfo));
-
+	
 	if (argc == 0) {
 		return false;
 	}
-
-	const int BUFFER = 4096;
 
 	char userInput[BUFFER];
 	userInput[0] = '\0';
@@ -38,7 +36,6 @@ launch(int argc, char **argv)
 		if (i == 0) {
 			userInput[0] = userInput[i + 1];
 		}
-
 		userInput[i] = userInput[i + 1];
 	}
 
@@ -52,9 +49,7 @@ launch(int argc, char **argv)
 		if (WaitForSingleObject(processInfo.hProcess, 0) != 0) {
 			return true;
 		}
-	} else {
-		return false;
-	}
+	} 
+	return false;
 #endif
-	return 0;
 }

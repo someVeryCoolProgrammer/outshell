@@ -8,24 +8,17 @@
 #include <token.h>
 #include <utils/prompt.h>
 
-typedef struct
-{
-	int (*commands)(int argc, char **argv);
-	const char *commandName;
-} Commands;
-
 void
 parser(void)
 {
 	Commands commands[] = {{pwd, "pwd"},   {help, "help"},	 {cd, "cd"},
 			       {echo, "echo"}, {clear, "clear"}, {env, "env"}};
 
-	const int BUFFER = 4096;
-
 	char *tokens[BUFFER];
 	char userInput[BUFFER];
 
 	bool running = true;
+	bool found = false;
 
 	while (running) {
 		prompt();
@@ -43,8 +36,6 @@ parser(void)
 		const int AMOUNTOFTOKENS = token(userInput, tokens);
 		const int AMOUNTOFCOMMANDS =
 		    sizeof(commands) / sizeof(commands[0]);
-
-		bool found = false;
 
 		if (strcmp("exit", userInput) == 0) {
 			found = true;

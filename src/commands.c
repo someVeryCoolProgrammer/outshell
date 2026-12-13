@@ -14,8 +14,6 @@
 #include <unistd.h>
 #endif
 
-#define BUFFER 4096
-
 int
 pwd(int argc, char **argv)
 {
@@ -41,9 +39,12 @@ help(int argc, char **argv)
 	       "cd     Change directory.\n"
 	       "echo   Print to console.\n"
 	       "clear  Clear the console.\n"
-	       "env    Set, list, and delete environment variables.\n\t\t\tenv <name> = <value>"
-	       "\tFlags:\n\t\t--ls: List all environment variables.\n\t\t\t env --ls"
-	       "\n\t\t --delete: List all environment variables.\n\t\t\tenv <environmen variable name>");
+	       "env    Set, list, and delete environment variables.\n\t\t\tenv "
+	       "<name> = <value>"
+	       "\tFlags:\n\t\t--ls: List all environment variables.\n\t\t\t "
+	       "env --ls"
+	       "\n\t\t --delete: List all environment variables.\n\t\t\tenv "
+	       "<environmen variable name>");
 	return 0;
 }
 
@@ -143,7 +144,7 @@ env(int argc, char **argv)
 		return 0;
 	} else if (strcmp(argv[1], "--delete") == 0) {
 		if (SetEnvironmentVariableA(argv[2], NULL) != 1) {
-			return 0;	
+			return 0;
 		}
 		return 1;
 	}
