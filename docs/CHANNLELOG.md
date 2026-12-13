@@ -1,3 +1,8 @@
+# 13/12/'26 1.0.19
+
+### Fixed Bugs:
+- Fixed formatting for help command.
+
 # 12/12/'26 1.0.18
 
 ### Fixed Bugs:

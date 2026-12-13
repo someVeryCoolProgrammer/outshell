@@ -41,9 +41,9 @@ help(int argc, char **argv)
 	       "cd     Change directory.\n"
 	       "echo   Print to console.\n"
 	       "clear  Clear the console.\n"
-	       "env    Set, and list environment variables.\n\t\t\tenv <name> = <value>"
+	       "env    Set, list, and delete environment variables.\n\t\t\tenv <name> = <value>"
 	       "\tFlags:\n\t\t--ls: List all environment variables.\n\t\t\t env --ls"
-	       "\t\t --delete: List all environment variables.\n\t\t\tenv <environmen variable name>");
+	       "\n\t\t --delete: List all environment variables.\n\t\t\tenv <environmen variable name>");
 	return 0;
 }
 
