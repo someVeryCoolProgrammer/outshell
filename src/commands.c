@@ -41,10 +41,9 @@ help(int argc, char **argv)
 	       "cd     Change directory.\n"
 	       "echo   Print to console.\n"
 	       "clear  Clear the console.\n"
-	       "env    Set, and list environment variables.\n"
-	       "\tFlags:\n\t\t--ls: List all environment variables.\n"
-	       "\tSyntax:\n\t\tenv <name> <value>. Do not use '=' to asign "
-	       "values.\n");
+	       "env    Set, and list environment variables.\n\t\t\tenv <name> = <value>"
+	       "\tFlags:\n\t\t--ls: List all environment variables.\n\t\t\t env --ls"
+	       "\t\t --delete: List all environment variables.\n\t\t\tenv <environmen variable name>");
 	return 0;
 }
 
@@ -119,10 +118,8 @@ env(int argc, char **argv)
 #ifdef _WIN32
 	if (argc == 1) {
 		fprintf(stderr, "\033[31mPlease enter a environment variable "
-				"with a name and value.\nSyntax: env <name> "
-				"<value>\033[0m\n"
-				"Note: Make sure not to use = "
-				"to assign a env var.\n");
+				"with a name and value.\nSyntax: env <name> = "
+				"<value>\033[0m\n");
 		return 1;
 	}
 
@@ -144,19 +141,23 @@ env(int argc, char **argv)
 		FreeEnvironmentStringsA(allEnvVars);
 
 		return 0;
+	} else if (strcmp(argv[1], "--delete") == 0) {
+		if (SetEnvironmentVariableA(argv[2], NULL) != 1) {
+			return 0;	
+		}
+		return 1;
 	}
 
-	if (SetEnvironmentVariable(argv[1], argv[2]) != 0) {
+	if (SetEnvironmentVariable(argv[1], argv[3]) != 0) {
 		return 0;
 	}
 #else
 	extern char **environ;
 	if (argv[1] == NULL) {
 		fprintf(stderr, "\033[31mPlease enter a environment variable "
-				"with a name and value.\nSyntax: env <name> "
-				"<value>\033[0m\n"
-				"Note: Make sure not to use = "
-				"to assign a env var.\n");
+				"with a name and value.\nSyntax: env <name> = "
+				"<value>\033[0m\n");
+
 		return 1;
 	}
 
@@ -165,10 +166,19 @@ env(int argc, char **argv)
 		for (char **env = environ; *env; env++) {
 			printf("%s\n", *env);
 		}
+
 		return 0;
+	} else if (strcmp(argv[1], "--delete") == 0) {
+		if (unsetenv(argv[2]) == -1) {
+			fprintf(stderr, "unsetenv function failed. Remove '=' "
+					"character if included.");
+
+			return 1;
+		}
+		printf("%s: Removed successfully", argv[2]);
 	}
 
-	if (setenv(argv[1], argv[2], 1) == 0) {
+	if (setenv(argv[1], argv[3], 1) == 0) {
 		return 0;
 	}
 #endif

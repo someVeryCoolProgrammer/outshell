@@ -3,12 +3,13 @@
 
 #ifdef _WIN32
 #include <windows.h>
-#else
-#include <stdlib.h>
+// #else
+// #include <stdlib.h>
 #endif
 
 #include <launchProgram/launch.h>
 
+// Unix support coming soon.
 bool
 launch(int argc, char **argv)
 {
@@ -54,13 +55,6 @@ launch(int argc, char **argv)
 	} else {
 		return false;
 	}
-#else
-	fprintf(
-	    stderr,
-	    "outshell cannot launch apps if you are on unix based operating "
-	    "systems.\n");
-
-	return false;
 #endif
 	return 0;
 }

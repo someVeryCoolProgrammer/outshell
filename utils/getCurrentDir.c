@@ -16,11 +16,11 @@ getCurrentDir(char *path, const long unsigned int BUFFERSIZE)
 		return 0;
 	}
 	return 1;
-
 #else
 	if (!getcwd(path, BUFFERSIZE)) {
 		return 1;
 	}
+	return 0;
 #endif
 	return 0;
 }
