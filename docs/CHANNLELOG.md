@@ -64,7 +64,7 @@ Fixed bugs:
 
 # 21/11/'26 1.0.8
 
-- Fixed outshell not compiling on unix based operating systems.
+- Fixed outshell not compiling on unix-like operating systems.
 
 # 16/11/'26 1.0.7
 
@@ -90,7 +90,7 @@ Fixed bugs:
 
 - Added semicolon for getcwd
 - Removed unused vars
-- Fixed prompt for unix based operating systems
+- Fixed prompt for unix-like operating systems
 
 # 7/11/'26 (Bug Fix)
 
