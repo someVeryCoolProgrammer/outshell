@@ -1,7 +1,7 @@
 #include <parser.h>
 
-int 
-main (void)
+int
+main(void)
 {
 	parser();
 }

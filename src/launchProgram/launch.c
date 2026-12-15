@@ -24,7 +24,7 @@ launch(int argc, char **argv)
 	if (argc == 0) {
 		return false;
 	}
-	
+
 	char userInput[BUFFER];
 	userInput[0] = '\0';
 
@@ -54,16 +54,17 @@ launch(int argc, char **argv)
 #else
 	extern char **environ
 
-	if (argc == 1) {
+	    if (argc == 1)
+	{
 		return false;
 	}
 
 	pid_t = pid;
 
 	pid = fork();
-	
+
 	if (pid < 0) {
-		perror("fork");		
+		perror("fork");
 		return 1;
 	}
 

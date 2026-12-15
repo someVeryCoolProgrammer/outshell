@@ -37,7 +37,7 @@ parser(void)
 		    sizeof(commands) / sizeof(commands[0]);
 
 		bool found = false;
-	
+
 		if (strcmp("exit", userInput) == 0) {
 			found = true;
 			break;

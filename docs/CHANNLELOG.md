@@ -1,3 +1,11 @@
+# 15/12/'26 1.0.21
+
+### Fixed Bugs
+- Removed missing return statement env --delete (Unix-like operating systems).
+- Added print statement to env --delete (Winodws).
+- Added new line characters to print statements that did not already have them.
+- Fixed return value check for env --delete (Windows).
+
 # 15/12/'26 1.0.20
 
 ### Fixed Bugs:

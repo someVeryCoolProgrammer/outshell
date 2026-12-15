@@ -87,13 +87,11 @@ int
 echo(int argc, char **argv)
 {
 	for (int i = 1; i < argc; i++) {
+		// i starts at 1 to avoid printing echo
 		// There is no \n here to avoid words being printed on new lines
 		// instead of one.
 		printf("%s ", argv[i]);
 	}
-
-	// This is here so there is newline between output for the echo command
-	// and the prompt.
 	printf("\n");
 
 	return 0;
@@ -102,6 +100,9 @@ echo(int argc, char **argv)
 int
 clear(int argc, char **argv)
 {
+/* TODO:
+ *	Add a way to clean the screen without relying on an external shell.
+ * */
 #ifdef _WIN32
 	system("cls");
 
@@ -118,9 +119,11 @@ env(int argc, char **argv)
 {
 #ifdef _WIN32
 	if (argc == 1) {
-		fprintf(stderr, "\033[31mPlease enter a environment variable "
-				"with a name and value.\nSyntax: env <name> = "
-				"<value>\033[0m\n");
+		fprintf(
+		    stderr,
+		    "\033[31mPlease enter a environment variable "
+		    "with a name and value, or flags.\nSyntax: env <name> = "
+		    "<value>\033[0m\n");
 		return 1;
 	}
 
@@ -143,9 +146,15 @@ env(int argc, char **argv)
 
 		return 0;
 	} else if (strcmp(argv[1], "--delete") == 0) {
-		if (SetEnvironmentVariableA(argv[2], NULL) != 1) {
+		if (SetEnvironmentVariableA(argv[2], NULL) != 0) {
+			printf("%s: Environment Variable Removed successfully\n",
+			       argv[2]);
 			return 0;
 		}
+		fprintf(stderr,
+			"\033[31mFailed to delete environment variable: %s\033[0m\n",
+			argv[2]);
+
 		return 1;
 	}
 
@@ -155,9 +164,11 @@ env(int argc, char **argv)
 #else
 	extern char **environ;
 	if (argv[1] == NULL) {
-		fprintf(stderr, "\033[31mPlease enter a environment variable "
-				"with a name and value.\nSyntax: env <name> = "
-				"<value>\033[0m\n");
+		fprintf(
+		    stderr,
+		    "\033[31mPlease enter a environment variable "
+		    "with a name and value, or flags.\nSyntax: env <name> = "
+		    "<value>\033[0m\n");
 
 		return 1;
 	}
@@ -172,11 +183,14 @@ env(int argc, char **argv)
 	} else if (strcmp(argv[1], "--delete") == 0) {
 		if (unsetenv(argv[2]) == -1) {
 			fprintf(stderr, "unsetenv function failed. Remove '=' "
-					"character if included.");
+					"character if included.\n");
 
 			return 1;
 		}
-		printf("%s: Removed successfully", argv[2]);
+		printf("%s: Environment Variable Removed successfully\n",
+		       argv[2]);
+
+		return 0;
 	}
 
 	if (setenv(argv[1], argv[3], 1) == 0) {
