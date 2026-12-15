@@ -1,3 +1,10 @@
+# 15/12/'26 1.0.20
+
+### Fixed Bugs:
+- Fixed programs not launching after being launched the first time.
+- Invalid user input not getting flagged.
+- Unix-like operating systems can now launch programs.
+
 # 13/12/'26 1.0.19
 
 ### Fixed Bugs:

@@ -10,7 +10,9 @@ token(char *userInput, char **tokens)
 
 	int amoundOfTokens = 0;
 
-	while (token != NULL) {
+	static const int BUFFER = 4096;
+
+	while (token != NULL && amoundOfTokens < BUFFER) {
 		tokens[amoundOfTokens++] = token;
 		token = strtok(NULL, " ");
 	}

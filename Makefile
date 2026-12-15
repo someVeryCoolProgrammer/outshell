@@ -1,7 +1,7 @@
 CC := gcc
 CPPFLAGS := -Iinclude 
 CFLAGS :=  -std=c23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
-SRC := src/commands.c src/main.c src/parser.c src/token.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
+SRC := src\main.c src/commands.c src/parser.c src/token.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
 
 .PHONY: all run clean help d
 
@@ -9,17 +9,14 @@ ifeq ($(OS),Windows_NT)
 all: 
 	@if not exist bin mkdir bin	
 	
-	@echo Compiling outshell...	
 	@$(CC) -O3 $(SRC) $(CPPFLAGS) -o .\bin\outshell.exe
 	@echo Compilation done! Type: "make run" to run outshell
 
-# d stands for develop. It would be quite annoying to type out develop each time I want to compile outshell 
+# d stands for develop. It would be quite annoying to type out develop each time I have to recompile outshell for development purposes. Therefore, I named it: d. 
 d:
-	@if not exist bin mkdir bin	
+	if not exist bin mkdir bin	
 	
-	@echo Compiling...
-	@$(CC) -O3 $(SRC) $(CPPFLAGS) $(CFLAGS) -o .\bin\outshell.exe
-	@echo Compilation done!
+	$(CC) -O3 $(SRC) $(CPPFLAGS) $(CFLAGS) -o .\bin\outshell.exe
 run:
 	@.\bin\outshell.exe
 
@@ -31,20 +28,17 @@ else
 all:
 	@mkdir -p bin 
 	
-	@echo Compiling...
 	@$(CC) -O3 $(SRC) -o -03 ./bin/outshell
 	@echo Compilation done!
 d:
-	@mkdir -p bin
+	mkdir -p bin
 	
-	@echo Compiling...
-	@$(CC) -O3 $(SRC) $(CPPFLAGS) $(CFLAGS) -o ./bin/outshell
-	@echo Compilation done!
+	$(CC) -O3 $(SRC) $(CPPFLAGS) $(CFLAGS) -o ./bin/outshell
 run:
 	@./bin/outshell
 
 clean:
-	rm -rf ./bin/*
+	@rm -rf ./bin/*
 	@echo Deleted bin/*	
 endif
 

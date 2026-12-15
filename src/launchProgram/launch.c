@@ -3,13 +3,13 @@
 
 #ifdef _WIN32
 #include <windows.h>
-// #else
-// #include <stdlib.h>
+#else
+#include <sys/types>
+#include <unistd.h>
 #endif
 
 #include <launchProgram/launch.h>
 
-// Unix support coming soon.
 bool
 launch(int argc, char **argv)
 {
@@ -20,11 +20,11 @@ launch(int argc, char **argv)
 	ZeroMemory(&startUpInfo, sizeof(startUpInfo));
 	startUpInfo.cb = sizeof(startUpInfo);
 	ZeroMemory(&processInfo, sizeof(processInfo));
-	
+
 	if (argc == 0) {
 		return false;
 	}
-
+	
 	char userInput[BUFFER];
 	userInput[0] = '\0';
 
@@ -49,7 +49,24 @@ launch(int argc, char **argv)
 		if (WaitForSingleObject(processInfo.hProcess, 0) != 0) {
 			return true;
 		}
-	} 
+	}
 	return false;
+#else
+	extern char **environ
+
+	if (argc == 1) {
+		return false;
+	}
+
+	pid_t = pid;
+
+	pid = fork();
+	
+	if (pid < 0) {
+		perror("fork");		
+		return 1;
+	}
+
+	execvp(argv[0], &argv[0]);
 #endif
 }

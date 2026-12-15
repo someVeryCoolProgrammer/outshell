@@ -18,7 +18,6 @@ parser(void)
 	char userInput[BUFFER];
 
 	bool running = true;
-	bool found = false;
 
 	while (running) {
 		prompt();
@@ -37,6 +36,8 @@ parser(void)
 		const int AMOUNTOFCOMMANDS =
 		    sizeof(commands) / sizeof(commands[0]);
 
+		bool found = false;
+	
 		if (strcmp("exit", userInput) == 0) {
 			found = true;
 			break;
@@ -50,7 +51,7 @@ parser(void)
 			}
 		}
 
-		if (!found && launch(AMOUNTOFTOKENS, tokens)) {
+		if (launch(AMOUNTOFTOKENS, tokens)) {
 			found = true;
 		}
 
