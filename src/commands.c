@@ -53,33 +53,29 @@ cd(int argc, char **argv)
 {
 #ifdef _WIN32
 	if (argc == 1) {
-		fprintf(stderr,
-			"\033[31mPlease enter a file or directory.\033[0m\n");
-		return 1;
+		return 0;
 	}
 
 	if (SetCurrentDirectoryA(argv[1]) != 0) {
 		return 0;
 	}
 
-	fprintf(stderr, "\033[31mNo such directory or file. Try "
-			"absoloute path and check spelling.\033[0m\n");
+	fprintf(stderr, "\033[31m%s: No such directory. Try "
+			"absoloute path and check spelling.\033[0m\n", argv[1]);
 	return 1;
 #else
 
 	if (argc == 1) {
-		fprintf(stderr,
-			"\033[31mPlease enter a file or directory.\033[0m\n");
-		return -1;
+		return 0;
 	}
 
 	if (chdir(argv[1]) == 0) {
 		return 0;
 	}
 
-	fprintf(stderr, "\033[31mNo such directory or file. Try "
-			"absoloute path.\033[0m");
-	return -1;
+	fprintf(stderr, "\033[31m%s: No such directory. Try "
+			"absoloute path.\033[0m", argv[1]);
+	return 1;
 #endif
 }
 
