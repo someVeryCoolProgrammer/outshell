@@ -5,7 +5,7 @@
 #include <commands.h>
 #include <launchProgram/launch.h>
 #include <parser.h>
-#include <token.h>
+#include <lexer.h>
 #include <utils/prompt.h>
 
 void
@@ -14,7 +14,7 @@ parser(void)
 	Commands commands[] = {{pwd, "pwd"},   {help, "help"},	 {cd, "cd"},
 			       {echo, "echo"}, {clear, "clear"}, {env, "env"}};
 
-	char *tokens[BUFFER];
+	char *lexemes[BUFFER];
 	char userInput[BUFFER];
 
 	bool running = true;
@@ -32,7 +32,7 @@ parser(void)
 			continue;
 		}
 
-		const int AMOUNTOFTOKENS = token(userInput, tokens);
+		const int AMOUNTOFLEXEMES = lexer(userInput, lexemes);
 		const int AMOUNTOFCOMMANDS =
 		    sizeof(commands) / sizeof(commands[0]);
 
@@ -44,14 +44,14 @@ parser(void)
 		}
 
 		for (int i = 0; i < AMOUNTOFCOMMANDS; i++) {
-			if (strcmp(commands[i].commandName, tokens[0]) == 0) {
-				commands[i].commands(AMOUNTOFTOKENS, tokens);
+			if (strcmp(commands[i].commandName, lexemes[0]) == 0) {
+				commands[i].commands(AMOUNTOFLEXEMES, lexemes);
 				found = true;
 				break;
 			}
 		}
 
-		if (launch(AMOUNTOFTOKENS, tokens)) {
+		if (launch(AMOUNTOFLEXEMES, lexemes)) {
 			found = true;
 		}
 
@@ -60,7 +60,7 @@ parser(void)
 				"\033[31m%s: was not found as a command, "
 				"or executable. Type help for command list and "
 				"double check spelling.\033[0m\n",
-				tokens[0]);
+				lexemes[0]);
 		}
 	}
 }

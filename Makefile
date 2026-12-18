@@ -1,8 +1,7 @@
 CC := gcc
 CPPFLAGS := -Iinclude 
-CFLAGS :=  -std=gnu23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
-
-SRC := src\main.c src/commands.c src/parser.c src/token.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
+CFLAGS :=  -std=c23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
+SRC := src\main.c src/commands.c src/parser.c src/lexer.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
 
 .PHONY: all run clean help d
 

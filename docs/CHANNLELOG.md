@@ -84,7 +84,7 @@ Fixed bugs:
 # 16/11/'26 1.0.7
 
 Fixed bugs:
--  Local tokens array
+-  Local lexemes array
 -  User input being printed
 
 # 13/11/'26 (Bug Fix)

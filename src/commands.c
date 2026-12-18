@@ -3,7 +3,7 @@
 #include <string.h>
 
 #include <commands.h>
-#include <token.h>
+#include <lexer.h>
 #include <utils/getCurrentDir.h>
 #include <utils/prompt.h>
 
