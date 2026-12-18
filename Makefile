@@ -12,11 +12,12 @@ all:
 	@$(CC) -O3 $(SRC) $(CPPFLAGS) -o .\bin\outshell.exe
 	@echo Compilation done! Type: "make run" to run outshell
 
-# d stands for develop. It would be quite annoying to type out develop each time I have to recompile outshell for development purposes. Therefore, I named it: d. 
+# It would be quite annoying to type out develop each time I have to recompile outshell for development purposes. Therefore, I named it: d. 
 d:
-	if not exist bin mkdir bin	
+	@if not exist bin mkdir bin	
 	
-	$(CC) -O3 $(SRC) $(CPPFLAGS) $(CFLAGS) -o .\bin\outshell.exe
+	@$(CC) -O3 $(SRC) $(CPPFLAGS) $(CFLAGS) -o .\bin\outshell.exe
+	@echo Done!
 run:
 	@.\bin\outshell.exe
 
@@ -31,9 +32,10 @@ all:
 	@$(CC) -O3 $(SRC) -o -03 ./bin/outshell
 	@echo Compilation done!
 d:
-	mkdir -p bin
+	@mkdir -p bin
 	
-	$(CC) -O3 $(SRC) $(CPPFLAGS) $(CFLAGS) -o ./bin/outshell
+	@$(CC) -O3 $(SRC) $(CPPFLAGS) $(CFLAGS) -o ./bin/outshell
+	@echo Done!
 run:
 	@./bin/outshell
 
