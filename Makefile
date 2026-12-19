@@ -41,7 +41,7 @@ clean:
 endif
 
 help:
-	@echo all:   Compile outshell when using it. 	Usage: make
+	@echo all:   Compile outshell for regular use. 	Usage: make
 	@echo d:     Compile outshell for testing. 	Usage: make d
 	@echo run:   Run outshell. 			Usage: make run
 	@echo clean: Remove build files.		Usage: make clean

@@ -1,6 +1,6 @@
 # About
 
-outshell is an free and open-source shell that is: terse, easy to use, and fast. outshell is available for both Windows and unix-like operating systems. 
+outshell is a free and open-source shell that is: terse, easy to use, and fast. outshell is available for both Windows and Unix-like operating systems. 
 
 [![outshell's Version](https://img.shields.io/github/v/release/someVeryCoolProgrammer/outshell)](https://github.com/someVeryCoolProgrammer/outshell/releases/latest)
 

@@ -6,32 +6,32 @@
 # 19/12/'26 1.0.22
 
 ### Fixed Bugs
-- Fixed unix errors from makefile.
-- Fixed unix error for launching programs.
+- Fixed Unix errors from Makefile.
+- Fixed Unix error for launching programs.
 - Fixed built ins attempted to be launched.
-- Validata args in function env(). 
+- Validate args in function env(). 
 - Handle environment variables API failures.
 - Fixed pwd() continuing after an error.
 
 # 15/12/'26 1.0.21
 
 ### Fixed Bugs
-- Removed missing return statement env --delete (Unix-like operating systems).
-- Added print statement to env --delete (Winodws).
-- Added new line characters to print statements that did not already have them.
-- Fixed return value check for env --delete (Windows).
+- Removed missing return statement from env --delete (Unix-like operating systems).
+- Added print statement to env --delete (Windows).
+- Added newline characters to print statements that did not already have them.
+- Fixed return-value check for env --delete (Windows).
 
 # 15/12/'26 1.0.20
 
 ### Fixed Bugs:
 - Fixed programs not launching after being launched the first time.
-- Invalid user input not getting flagged.
+- Invalid user input was not getting flagged.
 - Unix-like operating systems can now launch programs.
 
 # 13/12/'26 1.0.19
 
 ### Fixed Bugs:
-- Fixed formatting for help command.
+- Fixed formatting for the help command.
 
 # 12/12/'26 1.0.18
 
@@ -79,7 +79,7 @@ Fixed bugs:
 # 30/11/'26 1.0.11
 
 Fixed bug:
-- Help command launching powershell's help guide. 
+- Help command launching PowerShell's help guide. 
 
 # 29/11/'26 1.0.10
 
@@ -89,12 +89,12 @@ Fixed bug:
 # 28/11/'26 1.0.9
 
 Fixed bugs:
-- Colour leak when executable is not found
+- Color leak when executable is not found
 - Normal commands not executing
 
 # 21/11/'26 1.0.8
 
-- Fixed outshell not compiling on unix-like operating systems.
+- Fixed outshell not compiling on Unix-like operating systems.
 
 # 16/11/'26 1.0.7
 
@@ -109,7 +109,7 @@ Fixed bugs:
 # 11/11/'26 (Bug Fix)
 
 - quit not exiting outshell
-- added missing data types in params
+- Added missing data types in params
 - Removed if-else block in help command i forgot to remove
 
 # 10/11/'26 (Bug Fix)
@@ -120,7 +120,7 @@ Fixed bugs:
 
 - Added semicolon for getcwd
 - Removed unused vars
-- Fixed prompt for unix-like operating systems
+- Fixed prompt for Unix-like operating systems
 
 # 7/11/'26 (Bug Fix)
 
@@ -128,9 +128,9 @@ Fixed bugs:
 
 # 3/11/'26 (Bug Fix)
 
-- Fixed readme download bug
+- Fixed README download bug
 - Fixed cd command
-- removed ambiguous L in a print statement
+- Removed ambiguous L in a print statement
 
 # 29th October 2026 (major update)
 
@@ -147,4 +147,4 @@ Fixed bugs:
 
 ## 0.0.1
 
-- Removed a print statement I forgot to remove in main function. It would print out whatever the user inputed.
+- Removed a print statement I forgot to remove from main function. It would print out whatever the user input.

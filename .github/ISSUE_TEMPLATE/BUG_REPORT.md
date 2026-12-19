@@ -13,9 +13,9 @@ assignees: ''
 
 ### Expected Behavior
 
-### (Optianl) Screenshots And/Or Videos
+### (Optional) Screenshots And/Or Videos
 
-### Version And Operating System 
+### Version And Operating System
  - OS
  - outshell Version
 

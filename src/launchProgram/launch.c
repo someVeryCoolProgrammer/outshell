@@ -11,7 +11,7 @@
 
 #include <launchProgram/launch.h>
 
-/* There  are no error messages for launching external programs
+/* There are no error messages for launching external programs
  * as they may trigger with invalid user input. */
 bool
 launch(int argc, char **argv)

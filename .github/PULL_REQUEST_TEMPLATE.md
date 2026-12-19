@@ -1,8 +1,8 @@
 <!-- Thank you for contributing to this outshell! -->
 
-### What Did You Change 
+### What Did You Change?
 
-### Why Did You Change What You Changed.
+### Why Did You Change What You Changed?
 
 ### (Optional) Please Include Some Code Snippets. 
 
