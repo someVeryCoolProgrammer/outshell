@@ -41,7 +41,7 @@ launch(int argc, char **argv)
 		}
 		userInput[i] = userInput[i + 1];
 	}
-
+	
 	if (CreateProcessA(NULL, userInput, NULL, NULL, false, 0, NULL, NULL,
 			   &startUpInfo, &processInfo) != 0) {
 
@@ -70,4 +70,5 @@ launch(int argc, char **argv)
 		} while (!WIFSIGNALED(status) && !WIFEXITED(status));
 	}
 #endif
+	return 0;
 }
