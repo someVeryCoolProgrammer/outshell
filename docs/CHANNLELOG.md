@@ -1,3 +1,8 @@
+# 19/12/'26 1.0.23
+
+### Fixed Bugs:
+- Environment variable bugs on both windows and unix-like operating systems.
+
 # 19/12/'26 1.0.22
 
 ### Fixed Bugs

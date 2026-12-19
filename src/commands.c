@@ -160,12 +160,12 @@ env(int argc, char **argv)
 		return 0;
 	}
 
-	if (argc < 3 && SetEnvironmentVariable(argv[1], argv[3]) != 0) {
+	if (argc == 4 && SetEnvironmentVariable(argv[1], argv[3]) != 0) {
 		return 0;
 	}
 
 	fprintf(stderr, "\033[31mSetEnvironmentVariable function failed. "
-			"Please check that you have provided 3 "
+			"Please check that you have provided 4 "
 			"arguments.\nSyntax:\n\tenv <name> = <value>\033[0m\n");
 	return 1;
 #else
@@ -188,8 +188,8 @@ env(int argc, char **argv)
 		}
 
 		return 0;
-	} else if (unsetenv(argv[2]) == 0 && strcmp(argv[1], "--delete") == 0) {
-		if (unsetenv(argv[2]) == -1) {
+	} else if (argc == 3 && strcmp(argv[1], "--delete") == 0) {
+		if (unsetenv(argv[2]) == 0) {
 			printf(
 			    "%s: Environment Variable Removed successfully\n",
 			    argv[2]);
@@ -198,16 +198,17 @@ env(int argc, char **argv)
 		fprintf(stderr, "unsetenv function failed. Remove '=' "
 				"character if included.\n");
 		return 1;
+	}
+	
+	if (argc == 4 && setenv(argv[1], argv[3], 1) == 0) {
+		return 0;
+	}
 
-		if (argc < 3 && setenv(argv[1], argv[3], 1) == 0) {
-			return 0;
-		}
-
-		fprintf(stderr,
-			"\033[31msetenv function failed. "
-			"Please check that you have provided 3 "
-			"arguments.\nSyntax:\n\tenv <name> = <value>\033[0m\n");
-		return 1;
+	fprintf(stderr,
+		"\033[31msetenv function failed. "
+		"Please check that you have provided 4 "
+		"arguments.\nSyntax:\n\tenv <name> = <value>\033[0m\n");
+	return 1;
 #endif
 	return 0;
 }
