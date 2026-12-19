@@ -10,7 +10,7 @@ prompt(void)
 	char path[BUFFER];
 
 	if (getCurrentDir(path, BUFFER) == 1) {
-		fprintf(stderr, "\n\033[31mFailed to get current working "
+		fprintf(stderr, "\n\033[31mFailed to get the current working "
 				"directory\033[0m\n");
 		return 1;
 	}

@@ -17,7 +17,7 @@ foo (int foo, int bar)
 }
 ```
 
-These rules exist to make outshell's code more readable. Following these rules to the best of your ability will allow you to have a higher change to get your pr accepted. 
+These rules exist to make outshell's code more readable. Following these rules to the best of your ability will allow you to have a higher chance to get your PR accepted. 
 
 # Pull Requests
 

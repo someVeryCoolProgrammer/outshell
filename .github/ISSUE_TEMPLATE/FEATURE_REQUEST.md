@@ -7,10 +7,10 @@ assignees: ''
 
 ---
 
-### Is Your Feature Request Related To A Problem? 
+### Is Your Feature Request Related To A Problem?
 
 ### Describe The Solution
 
-### Describe Alternatives You've Considered**
+### Describe Alternatives You've Considered
 
 ### Additional Context

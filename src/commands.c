@@ -34,7 +34,7 @@ pwd(int argc, char **argv)
 int
 help(int argc, char **argv)
 {
-	printf("\npwd    Print the current direcory you're in.\n"
+	printf("\npwd    Print the current directory you're in.\n"
 	       "exit   Exit outshell.\n"
 	       "help   outshell's help guide.\n"
 	       "cd     Change directory.\n"
@@ -45,7 +45,7 @@ help(int argc, char **argv)
 	       "\tFlags:\n\t\t--ls: List all environment variables.\n\t\t\t "
 	       "env --ls"
 	       "\n\t\t --delete: List all environment variables.\n\t\t\tenv "
-	       "<environmen variable name>");
+	       "<environment variable name>");
 	return 0;
 }
 
@@ -63,7 +63,7 @@ cd(int argc, char **argv)
 
 	fprintf(stderr,
 		"\033[31m%s: No such directory. Try "
-		"absoloute path and check spelling.\033[0m\n",
+		"absolute path and check spelling.\033[0m\n",
 		argv[1]);
 	return 1;
 #else
@@ -122,7 +122,7 @@ env(int argc, char **argv)
 	if (argc == 1) {
 		fprintf(
 		    stderr,
-		    "\033[31mPlease enter a environment variable "
+		    "\033[31mPlease enter an environment variable "
 		    "with a name and value, or flags.\nSyntax: env <name> = "
 		    "<value> or flags. Type help for more "
 		    "information.\033[0m\n");
