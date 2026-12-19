@@ -4,8 +4,8 @@
 
 #include <commands.h>
 #include <launchProgram/launch.h>
-#include <parser.h>
 #include <lexer.h>
+#include <parser.h>
 #include <utils/prompt.h>
 
 void
@@ -51,7 +51,7 @@ parser(void)
 			}
 		}
 
-		if (launch(AMOUNTOFLEXEMES, lexemes)) {
+		if (!found && launch(AMOUNTOFLEXEMES, lexemes)) {
 			found = true;
 		}
 

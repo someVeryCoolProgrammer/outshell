@@ -24,6 +24,7 @@ pwd(int argc, char **argv)
 	if (getCurrentDir(path, MAXPATHSIZE) == 1) {
 		fprintf(stderr, "\033[31mFailed to get current directory. Try "
 				"restarting outshell.\033[0m\n");
+		return 1;
 	}
 	printf("\nPath:\n\t%s\n", path);
 
@@ -60,8 +61,10 @@ cd(int argc, char **argv)
 		return 0;
 	}
 
-	fprintf(stderr, "\033[31m%s: No such directory. Try "
-			"absoloute path and check spelling.\033[0m\n", argv[1]);
+	fprintf(stderr,
+		"\033[31m%s: No such directory. Try "
+		"absoloute path and check spelling.\033[0m\n",
+		argv[1]);
 	return 1;
 #else
 
@@ -73,8 +76,10 @@ cd(int argc, char **argv)
 		return 0;
 	}
 
-	fprintf(stderr, "\033[31m%s: No such directory. Try "
-			"absoloute path.\033[0m", argv[1]);
+	fprintf(stderr,
+		"\033[31m%s: No such directory. Try "
+		"absoloute path.\033[0m",
+		argv[1]);
 	return 1;
 #endif
 }
@@ -119,7 +124,8 @@ env(int argc, char **argv)
 		    stderr,
 		    "\033[31mPlease enter a environment variable "
 		    "with a name and value, or flags.\nSyntax: env <name> = "
-		    "<value>\033[0m\n");
+		    "<value> or flags. Type help for more "
+		    "information.\033[0m\n");
 		return 1;
 	}
 
@@ -141,31 +147,37 @@ env(int argc, char **argv)
 		FreeEnvironmentStringsA(allEnvVars);
 
 		return 0;
-	} else if (strcmp(argv[1], "--delete") == 0) {
-		if (SetEnvironmentVariableA(argv[2], NULL) != 0) {
-			printf("%s: Environment Variable Removed successfully\n",
-			       argv[2]);
-			return 0;
+	} else if (strcmp(argv[1], "--delete") == 0 &&
+		   SetEnvironmentVariableA(argv[2], NULL) != 0) {
+		if (argc < 3) {
+			fprintf(stderr, "\033[31mPlease enter an environment "
+					"variable to delete: "
+					"\033[0m\n");
+			return 1;
 		}
-		fprintf(stderr,
-			"\033[31mFailed to delete environment variable: %s\033[0m\n",
-			argv[2]);
-
-		return 1;
-	}
-
-	if (SetEnvironmentVariable(argv[1], argv[3]) != 0) {
+		printf("%s: Environment Variable Removed successfully\n",
+		       argv[2]);
 		return 0;
 	}
+
+	if (argc < 3 && SetEnvironmentVariable(argv[1], argv[3]) != 0) {
+		return 0;
+	}
+
+	fprintf(stderr, "\033[31mSetEnvironmentVariable function failed. "
+			"Please check that you have provided 3 "
+			"arguments.\nSyntax:\n\tenv <name> = <value>\033[0m\n");
+	return 1;
 #else
 	extern char **environ;
-	if (argv[1] == NULL) {
+
+	if (argc == 1) {
 		fprintf(
 		    stderr,
 		    "\033[31mPlease enter a environment variable "
 		    "with a name and value, or flags.\nSyntax: env <name> = "
-		    "<value>\033[0m\n");
-
+		    "<value> or flags. Type help for more "
+		    "information.\033[0m\n");
 		return 1;
 	}
 
@@ -176,22 +188,26 @@ env(int argc, char **argv)
 		}
 
 		return 0;
-	} else if (strcmp(argv[1], "--delete") == 0) {
+	} else if (unsetenv(argv[2]) == 0 && strcmp(argv[1], "--delete") == 0) {
 		if (unsetenv(argv[2]) == -1) {
-			fprintf(stderr, "unsetenv function failed. Remove '=' "
-					"character if included.\n");
-
-			return 1;
+			printf(
+			    "%s: Environment Variable Removed successfully\n",
+			    argv[2]);
+			return 0;
 		}
-		printf("%s: Environment Variable Removed successfully\n",
-		       argv[2]);
+		fprintf(stderr, "unsetenv function failed. Remove '=' "
+				"character if included.\n");
+		return 1;
 
-		return 0;
-	}
+		if (argc < 3 && setenv(argv[1], argv[3], 1) == 0) {
+			return 0;
+		}
 
-	if (setenv(argv[1], argv[3], 1) == 0) {
-		return 0;
-	}
+		fprintf(stderr,
+			"\033[31msetenv function failed. "
+			"Please check that you have provided 3 "
+			"arguments.\nSyntax:\n\tenv <name> = <value>\033[0m\n");
+		return 1;
 #endif
 	return 0;
 }

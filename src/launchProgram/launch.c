@@ -4,12 +4,15 @@
 #ifdef _WIN32
 #include <windows.h>
 #else
-#include <sys/types>
+#include <sys/types.h>
+#include <sys/wait.h>
 #include <unistd.h>
 #endif
 
 #include <launchProgram/launch.h>
 
+/* There  are no error messages for launching external programs
+ * as they may trigger with invalid user input. */
 bool
 launch(int argc, char **argv)
 {
@@ -52,22 +55,19 @@ launch(int argc, char **argv)
 	}
 	return false;
 #else
-	extern char **environ
-
-	    if (argc == 1)
-	{
-		return false;
-	}
-
-	pid_t = pid;
+	int status;
+	pid_t pid, wpid;
 
 	pid = fork();
 
-	if (pid < 0) {
-		perror("fork");
-		return 1;
+	if (pid == 0 && execvp(argv[0], argv) == -1) {
+		return false;
+	} else if (pid < 0) {
+		return false;
+	} else {
+		do {
+			wpid = waitpid(pid, &status, WUNTRACED);
+		} while (!WIFSIGNALED(status) && !WIFEXITED(status));
 	}
-
-	execvp(argv[0], &argv[0]);
 #endif
 }

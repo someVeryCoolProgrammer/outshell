@@ -1,6 +1,6 @@
-#include "utils/getCurrentDir.h"
 #include <stdio.h>
 #include <string.h>
+#include <utils/getCurrentDir.h>
 
 #ifdef _WIN32
 #include <windows.h>

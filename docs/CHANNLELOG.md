@@ -1,3 +1,13 @@
+# 19/12/'26 1.0.22
+
+### Fixed Bugs
+- Fixed unix errors from makefile.
+- Fixed unix error for launching programs.
+- Fixed built ins attempted to be launched.
+- Validata args in function env(). 
+- Handle environment variables API failures.
+- Fixed pwd() continuing after an error.
+
 # 15/12/'26 1.0.21
 
 ### Fixed Bugs
@@ -133,4 +143,3 @@ Fixed bugs:
 ## 0.0.1
 
 - Removed a print statement I forgot to remove in main function. It would print out whatever the user inputed.
-- Removed clean from Makefile

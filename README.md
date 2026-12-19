@@ -13,7 +13,7 @@ outshell is an free and open-source shell that is: terse, easy to use, and fast.
 # Getting Started
 
 ```shell
-git clone https://github.com/someVeryCoolProgrammer/outshell.git
+git clone --depth 1 https://github.com/someVeryCoolProgrammer/outshell.git
 
 cd outshell
 

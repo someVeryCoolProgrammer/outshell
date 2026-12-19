@@ -3,6 +3,7 @@
 
 #include <lexer.h>
 
+// This lexer will be re written soon.
 int
 lexer(char *userInput, char **lexemes)
 {
