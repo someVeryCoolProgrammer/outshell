@@ -22,8 +22,8 @@ pwd(int argc, char **argv)
 	const long unsigned int MAXPATHSIZE = 4096;
 
 	if (getCurrentDir(path, MAXPATHSIZE) == 1) {
-		fprintf(stderr, "\033[31mFailed to get current directory. Try "
-				"restarting outshell.\033[0m\n");
+		fprintf(stderr, "Failed to get current directory. Try "
+				"restarting outshell.\n");
 		return 1;
 	}
 	printf("\nPath:\n\t%s\n", path);
@@ -62,8 +62,8 @@ cd(int argc, char **argv)
 	}
 
 	fprintf(stderr,
-		"\033[31m%s: No such directory. Try "
-		"absolute path and check spelling.\033[0m\n",
+		"%s: No such directory. Try "
+		"absolute path and check spelling.\n",
 		argv[1]);
 	return 1;
 #else
@@ -77,8 +77,8 @@ cd(int argc, char **argv)
 	}
 
 	fprintf(stderr,
-		"\033[31m%s: No such directory. Try "
-		"absoloute path.\033[0m",
+		"%s: No such directory. Try "
+		"absoloute path.",
 		argv[1]);
 	return 1;
 #endif
@@ -122,10 +122,10 @@ env(int argc, char **argv)
 	if (argc == 1) {
 		fprintf(
 		    stderr,
-		    "\033[31mPlease enter an environment variable "
+		    "Please enter an environment variable "
 		    "with a name and value, or flags.\nSyntax: env <name> = "
 		    "<value> or flags. Type help for more "
-		    "information.\033[0m\n");
+		    "information.\n");
 		return 1;
 	}
 
@@ -133,8 +133,8 @@ env(int argc, char **argv)
 		char *allEnvVars = GetEnvironmentStringsA();
 
 		if (allEnvVars == NULL) {
-			fprintf(stderr, "\033[31mGetEnvironmentStrings "
-					"function failed.\033[0m\n");
+			fprintf(stderr, "GetEnvironmentStrings "
+					"function failed.\n");
 			return 1;
 		}
 
@@ -150,9 +150,9 @@ env(int argc, char **argv)
 	} else if (strcmp(argv[1], "--delete") == 0 &&
 		   SetEnvironmentVariableA(argv[2], NULL) != 0) {
 		if (argc < 3) {
-			fprintf(stderr, "\033[31mPlease enter an environment "
+			fprintf(stderr, "Please enter an environment "
 					"variable to delete: "
-					"\033[0m\n");
+					"\n");
 			return 1;
 		}
 		printf("%s: Environment Variable Removed successfully\n",
@@ -164,9 +164,9 @@ env(int argc, char **argv)
 		return 0;
 	}
 
-	fprintf(stderr, "\033[31mSetEnvironmentVariable function failed. "
+	fprintf(stderr, "SetEnvironmentVariable function failed. "
 			"Please check that you have provided 4 "
-			"arguments.\nSyntax:\n\tenv <name> = <value>\033[0m\n");
+			"arguments.\nSyntax:\n\tenv <name> = <value>\n");
 	return 1;
 #else
 	extern char **environ;
@@ -174,10 +174,10 @@ env(int argc, char **argv)
 	if (argc == 1) {
 		fprintf(
 		    stderr,
-		    "\033[31mPlease enter a environment variable "
+		    "Please enter a environment variable "
 		    "with a name and value, or flags.\nSyntax: env <name> = "
 		    "<value> or flags. Type help for more "
-		    "information.\033[0m\n");
+		    "information.\n");
 		return 1;
 	}
 
@@ -205,9 +205,9 @@ env(int argc, char **argv)
 	}
 
 	fprintf(stderr,
-		"\033[31msetenv function failed. "
+		"setenv function failed. "
 		"Please check that you have provided 4 "
-		"arguments.\nSyntax:\n\tenv <name> = <value>\033[0m\n");
+		"arguments.\nSyntax:\n\tenv <name> = <value>\n");
 	return 1;
 #endif
 	return 0;
