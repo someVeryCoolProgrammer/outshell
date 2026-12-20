@@ -57,9 +57,9 @@ parser(void)
 
 		if (!found) {
 			fprintf(stderr,
-				"\033[31m%s: was not found as a command "
+				"%s: was not found as a command "
 				"or executable. Type help for command list and "
-				"double-check spelling.\033[0m\n",
+				"double-check spelling.\n",
 				lexemes[0]);
 		}
 	}
