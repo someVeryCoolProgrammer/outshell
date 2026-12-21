@@ -1,7 +1,10 @@
 CC := gcc
-CPPFLAGS := -Iinclude 
+CPPFLAGS := -Iinclude -I. 
 CFLAGS :=  -std=c23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
-SRC := src/main.c src/commands.c src/parser.c src/lexer.c utils/getCurrentDir.c utils/prompt.c src/launchProgram/launch.c
+SRC := outshell/main.c commands/commands.c \
+       process_user_input/parser.c process_user_input/lexer.c \
+       utils/get_current_dir.c utils/prompt.c \
+       launch_program/launch.c
 CFLAGS :=  -std=gnu23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
 
 .PHONY: all run clean help d
@@ -13,7 +16,8 @@ all:
 	@$(CC) -O3 $(SRC) $(CPPFLAGS) -o .\bin\outshell.exe
 	@echo Type: "make run" to run outshell
 
-# It would be quite annoying to type out develop each time I have to recompile outshell for development purposes. Therefore, I named it: d. 
+# It would be quite annoying to type out develop each time I have to
+# recompile outshell for development purposes. Therefore, I named it: d.
 d:
 	@if not exist bin mkdir bin	
 	
