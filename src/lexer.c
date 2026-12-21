@@ -1,22 +1,21 @@
-#include <stdio.h>
 #include <string.h>
 
 #include <lexer.h>
 
 // This lexer will be rewritten soon.
 int
-lexer(char *userInput, char **lexemes)
+lexer(char *user_input, char **lexemes)
 {
-	char *lexeme = strtok(userInput, " ");
+	char *lexeme = strtok(user_input, " ");
 
-	int amountOfLexemes = 0;
+	int i = 0;
 
 	static const int BUFFER = 4096;
 
-	while (lexeme != NULL && amountOfLexemes < BUFFER) {
-		lexemes[amountOfLexemes++] = lexeme;
+	while (lexeme != NULL && i < BUFFER) {
+		lexemes[i++] = lexeme;
 		lexeme = strtok(NULL, " ");
 	}
 
-	return amountOfLexemes;
+	return i;
 }

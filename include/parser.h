@@ -6,8 +6,8 @@
 typedef struct
 {
 	int (*commands)(int argc, char **argv);
-	const char *commandName;
-} Commands;
+	const char *command_name;
+} command_t;
 
 void parser (void);
 

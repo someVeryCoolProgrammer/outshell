@@ -1,5 +1,5 @@
 #include <stdio.h>
-#include <utils/getCurrentDir.h>
+#include <utils/get_current_dir.h>
 #include <utils/prompt.h>
 
 int
@@ -9,7 +9,7 @@ prompt(void)
 
 	char path[BUFFER];
 
-	if (getCurrentDir(path, BUFFER) == 1) {
+	if (get_current_dir(path, BUFFER) == 1) {
 		fprintf(stderr, "\nFailed to get the current working "
 				"directory\n");
 		return 1;

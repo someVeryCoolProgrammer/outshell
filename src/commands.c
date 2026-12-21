@@ -3,9 +3,7 @@
 #include <string.h>
 
 #include <commands.h>
-#include <lexer.h>
-#include <utils/getCurrentDir.h>
-#include <utils/prompt.h>
+#include <utils/get_current_dir.h>
 
 #ifdef _WIN32
 #include <processenv.h>
@@ -19,9 +17,9 @@ pwd(int argc, char **argv)
 {
 	char path[BUFFER];
 
-	const long unsigned int MAXPATHSIZE = 4096;
+	const long unsigned int MAX_PATH_SIZE = 4096;
 
-	if (getCurrentDir(path, MAXPATHSIZE) == 1) {
+	if (get_current_dir(path, MAX_PATH_SIZE) == 1) {
 		fprintf(stderr, "Failed to get current directory. Try "
 				"restarting outshell.\n");
 		return 1;
@@ -130,21 +128,21 @@ env(int argc, char **argv)
 	}
 
 	if (strcmp(argv[1], "--ls") == 0) {
-		char *allEnvVars = GetEnvironmentStringsA();
+		char *all_env_vars = GetEnvironmentStringsA();
 
-		if (allEnvVars == NULL) {
+		if (all_env_vars == NULL) {
 			fprintf(stderr, "GetEnvironmentStrings "
 					"function failed.\n");
 			return 1;
 		}
 
-		char *envVars = allEnvVars;
+		char *env_vars = all_env_vars;
 
-		while (*envVars) {
-			printf("%s\n", envVars);
-			envVars += strlen(envVars) + 1;
+		while (*env_vars) {
+			printf("%s\n", env_vars);
+			env_vars += strlen(env_vars) + 1;
 		}
-		FreeEnvironmentStringsA(allEnvVars);
+		FreeEnvironmentStringsA(all_env_vars);
 
 		return 0;
 	} else if (strcmp(argv[1], "--delete") == 0 &&

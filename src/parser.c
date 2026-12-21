@@ -3,7 +3,7 @@
 #include <string.h>
 
 #include <commands.h>
-#include <launchProgram/launch.h>
+#include <launch_program/launch.h>
 #include <lexer.h>
 #include <parser.h>
 #include <utils/prompt.h>
@@ -11,47 +11,47 @@
 void
 parser(void)
 {
-	Commands commands[] = {{pwd, "pwd"},   {help, "help"},	 {cd, "cd"},
+	command_t commands[] = {{pwd, "pwd"},   {help, "help"},	 {cd, "cd"},
 			       {echo, "echo"}, {clear, "clear"}, {env, "env"}};
 
 	char *lexemes[BUFFER];
-	char userInput[BUFFER];
+	char user_input[BUFFER];
 
 	bool running = true;
 
 	while (running) {
 		prompt();
 
-		if (fgets(userInput, sizeof(userInput), stdin) == NULL) {
+		if (fgets(user_input, sizeof(user_input), stdin) == NULL) {
 			continue;
 		}
 
-		userInput[strlen(userInput) - 1] = '\0';
+		user_input[strlen(user_input) - 1] = '\0';
 
-		if (strlen(userInput) == 0) {
+		if (strlen(user_input) == 0) {
 			continue;
 		}
 
-		const int AMOUNTOFLEXEMES = lexer(userInput, lexemes);
-		const int AMOUNTOFCOMMANDS =
+		const int AMOUNT_OF_LEXEMES = lexer(user_input, lexemes);
+		const int AMOUNT_OF_COMMANDS =
 		    sizeof(commands) / sizeof(commands[0]);
 
 		bool found = false;
 
-		if (strcmp("exit", userInput) == 0) {
+		if (strcmp("exit", user_input) == 0) {
 			found = true;
 			break;
 		}
 
-		for (int i = 0; i < AMOUNTOFCOMMANDS; i++) {
-			if (strcmp(commands[i].commandName, lexemes[0]) == 0) {
-				commands[i].commands(AMOUNTOFLEXEMES, lexemes);
+		for (int i = 0; i < AMOUNT_OF_COMMANDS; i++) {
+			if (strcmp(commands[i].command_name, lexemes[0]) == 0) {
+				commands[i].commands(AMOUNT_OF_LEXEMES, lexemes);
 				found = true;
 				break;
 			}
 		}
 
-		if (!found && launch(AMOUNTOFLEXEMES, lexemes)) {
+		if (!found && launch(AMOUNT_OF_LEXEMES, lexemes)) {
 			found = true;
 		}
 
