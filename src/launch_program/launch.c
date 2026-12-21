@@ -1,4 +1,5 @@
 #include <string.h>
+#include <utils/buffer_size.h>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -8,7 +9,7 @@
 #include <unistd.h>
 #endif
 
-#include <launch_program/launch.h>
+#include "launch.h"
 
 /* There are no error messages for launching external programs
  * as they may trigger with invalid user input. */

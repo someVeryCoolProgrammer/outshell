@@ -1,12 +1,11 @@
 #include <stdio.h>
+#include <utils/buffer_size.h>
 #include <utils/get_current_dir.h>
 #include <utils/prompt.h>
 
 int
 prompt(void)
 {
-	const long unsigned int BUFFER = 4096;
-
 	char path[BUFFER];
 
 	if (get_current_dir(path, BUFFER) == 1) {

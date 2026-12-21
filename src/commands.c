@@ -2,7 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 
-#include <commands.h>
+#include "commands.h"
+#include <utils/buffer_size.h>
 #include <utils/get_current_dir.h>
 
 #ifdef _WIN32
@@ -17,9 +18,7 @@ pwd(int argc, char **argv)
 {
 	char path[BUFFER];
 
-	const long unsigned int MAX_PATH_SIZE = 4096;
-
-	if (get_current_dir(path, MAX_PATH_SIZE) == 1) {
+	if (get_current_dir(path, BUFFER) == 1) {
 		fprintf(stderr, "Failed to get current directory. Try "
 				"restarting outshell.\n");
 		return 1;
