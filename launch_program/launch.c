@@ -46,9 +46,13 @@ launch(int argc, char **argv)
 			   &start_up_info, &process_info) != 0) {
 
 		WaitForSingleObject(process_info.hProcess, INFINITE);
+		
+		/* These are here because if they were inside the if
+		 * statement, they would cause outshell to not recognize
+		 * the app despite launching it. */
 		CloseHandle(process_info.hProcess);
 		CloseHandle(process_info.hThread);
-
+	
 		if (WaitForSingleObject(process_info.hProcess, 0) != 0) {
 			return true;
 		}
