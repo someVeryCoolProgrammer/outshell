@@ -1,9 +1,10 @@
 CC := gcc
-CPPFLAGS := -Iinclude 
+CPPFLAGS := -Iinclude -I. 
 CFLAGS :=  -std=c23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
-SRC := src/main.c src/commands.c src/parser.c src/lexer.c \
+SRC := outshell/main.c commands/commands.c \
+       process_user_input/parser.c process_user_input/lexer.c \
        utils/get_current_dir.c utils/prompt.c \
-       src/launch_program/launch.c
+       launch_program/launch.c
 CFLAGS :=  -std=gnu23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
 
 .PHONY: all run clean help d

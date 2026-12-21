@@ -3,8 +3,8 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "commands.h"
-#include "launch_program/launch.h"
+#include <commands/commands.h>
+#include <launch_program/launch.h>
 #include "lexer.h"
 #include "parser.h"
 #include <utils/prompt.h>
