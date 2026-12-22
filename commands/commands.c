@@ -5,6 +5,7 @@
 #include "commands.h"
 #include <utils/buffer_size.h>
 #include <utils/get_current_directory.h>
+#include <utils/no_args.h>
 
 #ifdef _WIN32
 #include <processenv.h>
@@ -16,6 +17,11 @@
 int
 pwd(int argc, char **argv)
 {
+	if(argc > 1) {
+		invalid_argument(argc, argv);
+		return 1;	
+	}
+
 	char path[BUFFER];
 
 	if(get_current_directory(path, BUFFER) == 1) {
@@ -31,6 +37,11 @@ pwd(int argc, char **argv)
 int
 help(int argc, char **argv)
 {
+	if(argc > 1) {
+		invalid_argument(argc, argv);
+		return 1;	
+	}
+	
 	printf("\npwd    Print the current directory you're in.\n"
 	       "exit   Exit outshell.\n"
 	       "help   outshell's help guide.\n"
@@ -85,9 +96,6 @@ int
 echo(int argc, char **argv)
 {
 	for(int i = 1; i < argc; i++) {
-		// i starts at 1 to avoid printing echo
-		// There is no \n here to avoid words being printed on new lines
-		// instead of one.
 		printf("%s ", argv[i]);
 	}
 	printf("\n");
@@ -98,9 +106,6 @@ echo(int argc, char **argv)
 int
 clear(int argc, char **argv)
 {
-/* TODO:
- *	Add a way to clean the screen without relying on an external shell.
- * */
 #ifdef _WIN32
 	system("cls");
 
@@ -110,6 +115,7 @@ clear(int argc, char **argv)
 
 	return 0;
 #endif
+	return 0;
 }
 
 int

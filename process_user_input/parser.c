@@ -7,7 +7,7 @@
 #include <launch_program/launch.h>
 #include "lexer.h"
 #include "parser.h"
-#include <utils/prompt.h>
+#include <utils/get_current_directory.h>
 
 void
 parser(void)
@@ -16,27 +16,30 @@ parser(void)
 			       {echo, "echo"}, {clear, "clear"}, {env, "env"}};
 
 	char *lexemes[BUFFER];
-	char user_input[BUFFER];
+	char user_input[BUFFER];	
 
 	bool running = true;
 
 	while(running) {
-		prompt();
+		char path[BUFFER];
 
+		if(get_current_directory(path, BUFFER) == 1) {
+			fprintf(stderr, "\nFailed to get the current working "
+					"directory.\n");
+		}
+		printf("\n%s> ", path);
+		fflush(stdout);
+	
 		if(fgets(user_input, sizeof(user_input), stdin) == NULL) {
-			continue;
+			continue;	
 		}
 
 		user_input[strlen(user_input) - 1] = '\0';
 
 		if(strlen(user_input) == 0) {
 			continue;
-		}
-
-		const int AMOUNT_OF_LEXEMES = lexer(user_input, lexemes);
-		const int AMOUNT_OF_COMMANDS =
-		    sizeof(commands) / sizeof(commands[0]);
-
+		} 
+		
 		bool found = false;
 
 		if(strcmp("exit", user_input) == 0) {
@@ -44,6 +47,10 @@ parser(void)
 			break;
 		}
 
+		const int AMOUNT_OF_LEXEMES = lexer(user_input, lexemes);
+		const int AMOUNT_OF_COMMANDS =
+		    sizeof(commands) / sizeof(commands[0]);
+		
 		for(int i = 0; i < AMOUNT_OF_COMMANDS; i++) {
 			if(strcmp(commands[i].command_name, lexemes[0]) == 0) {
 				commands[i].commands(AMOUNT_OF_LEXEMES, lexemes);
