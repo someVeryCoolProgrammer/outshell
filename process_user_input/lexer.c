@@ -11,7 +11,7 @@ lexer(char *user_input, char **lexemes)
 
 	int i = 0;
 
-	while (lexeme != NULL && i < BUFFER) {
+	while(lexeme != NULL && i < BUFFER) {
 		lexemes[i++] = lexeme;
 		lexeme = strtok(NULL, " ");
 	}

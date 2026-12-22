@@ -12,7 +12,7 @@
 void
 parser(void)
 {
-	command_t commands[] = {{pwd, "pwd"},   {help, "help"},	 {cd, "cd"},
+	Commands commands[] = {{pwd, "pwd"},   {help, "help"},	 {cd, "cd"},
 			       {echo, "echo"}, {clear, "clear"}, {env, "env"}};
 
 	char *lexemes[BUFFER];
@@ -20,16 +20,16 @@ parser(void)
 
 	bool running = true;
 
-	while (running) {
+	while(running) {
 		prompt();
 
-		if (fgets(user_input, sizeof(user_input), stdin) == NULL) {
+		if(fgets(user_input, sizeof(user_input), stdin) == NULL) {
 			continue;
 		}
 
 		user_input[strlen(user_input) - 1] = '\0';
 
-		if (strlen(user_input) == 0) {
+		if(strlen(user_input) == 0) {
 			continue;
 		}
 
@@ -39,28 +39,29 @@ parser(void)
 
 		bool found = false;
 
-		if (strcmp("exit", user_input) == 0) {
+		if(strcmp("exit", user_input) == 0) {
 			found = true;
 			break;
 		}
 
-		for (int i = 0; i < AMOUNT_OF_COMMANDS; i++) {
-			if (strcmp(commands[i].command_name, lexemes[0]) == 0) {
+		for(int i = 0; i < AMOUNT_OF_COMMANDS; i++) {
+			if(strcmp(commands[i].command_name, lexemes[0]) == 0) {
 				commands[i].commands(AMOUNT_OF_LEXEMES, lexemes);
 				found = true;
 				break;
 			}
 		}
-
-		if (!found && launch(AMOUNT_OF_LEXEMES, lexemes)) {
+		
+		if(!found && launch(AMOUNT_OF_LEXEMES, lexemes)) {
 			found = true;
+			continue;	
 		}
 
-		if (!found) {
+		if(!found) {
 			fprintf(stderr,
 				"%s: was not found as a command "
 				"or executable. Type help for command list and "
-				"double-check spelling.\n",
+				"double check spelling.\n",
 				lexemes[0]);
 		}
 	}

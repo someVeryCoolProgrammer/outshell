@@ -18,4 +18,4 @@ jobs:
 
       - name: Run .clang-format 
         shell: bash 
-        run: bash ./scripts/format.sh 
+        run: find . -type f -name "*.c" -exec clang-format -i {} + 

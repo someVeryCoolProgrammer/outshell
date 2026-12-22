@@ -3,6 +3,6 @@
 
 #include <stddef.h>
 
-int get_current_dir (char *path, const long unsigned int buffer_size);
+int get_current_directory(char *path, const long unsigned int buffer_size);
 
 #endif

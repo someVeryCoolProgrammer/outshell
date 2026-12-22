@@ -4,7 +4,7 @@
 
 #include "commands.h"
 #include <utils/buffer_size.h>
-#include <utils/get_current_dir.h>
+#include <utils/get_current_directory.h>
 
 #ifdef _WIN32
 #include <processenv.h>
@@ -18,7 +18,7 @@ pwd(int argc, char **argv)
 {
 	char path[BUFFER];
 
-	if (get_current_dir(path, BUFFER) == 1) {
+	if(get_current_directory(path, BUFFER) == 1) {
 		fprintf(stderr, "Failed to get current directory. Try "
 				"restarting outshell.\n");
 		return 1;
@@ -50,11 +50,11 @@ int
 cd(int argc, char **argv)
 {
 #ifdef _WIN32
-	if (argc == 1) {
+	if(argc == 1) {
 		return 0;
 	}
 
-	if (SetCurrentDirectoryA(argv[1]) != 0) {
+	if(SetCurrentDirectoryA(argv[1]) != 0) {
 		return 0;
 	}
 
@@ -65,11 +65,11 @@ cd(int argc, char **argv)
 	return 1;
 #else
 
-	if (argc == 1) {
+	if(argc == 1) {
 		return 0;
 	}
 
-	if (chdir(argv[1]) == 0) {
+	if(chdir(argv[1]) == 0) {
 		return 0;
 	}
 
@@ -84,7 +84,7 @@ cd(int argc, char **argv)
 int
 echo(int argc, char **argv)
 {
-	for (int i = 1; i < argc; i++) {
+	for(int i = 1; i < argc; i++) {
 		// i starts at 1 to avoid printing echo
 		// There is no \n here to avoid words being printed on new lines
 		// instead of one.
@@ -116,7 +116,7 @@ int
 env(int argc, char **argv)
 {
 #ifdef _WIN32
-	if (argc == 1) {
+	if(argc == 1) {
 		fprintf(
 		    stderr,
 		    "Please enter an environment variable "
@@ -126,10 +126,10 @@ env(int argc, char **argv)
 		return 1;
 	}
 
-	if (strcmp(argv[1], "--ls") == 0) {
+	if(strcmp(argv[1], "--ls") == 0) {
 		char *all_env_vars = GetEnvironmentStringsA();
 
-		if (all_env_vars == NULL) {
+		if(all_env_vars == NULL) {
 			fprintf(stderr, "GetEnvironmentStrings "
 					"function failed.\n");
 			return 1;
@@ -144,9 +144,9 @@ env(int argc, char **argv)
 		FreeEnvironmentStringsA(all_env_vars);
 
 		return 0;
-	} else if (strcmp(argv[1], "--delete") == 0 &&
+	} else if(strcmp(argv[1], "--delete") == 0 &&
 		   SetEnvironmentVariableA(argv[2], NULL) != 0) {
-		if (argc < 3) {
+		if(argc < 3) {
 			fprintf(stderr, "Please enter an environment "
 					"variable to delete: "
 					"\n");
@@ -157,7 +157,7 @@ env(int argc, char **argv)
 		return 0;
 	}
 
-	if (argc == 4 && SetEnvironmentVariable(argv[1], argv[3]) != 0) {
+	if(argc == 4 && SetEnvironmentVariable(argv[1], argv[3]) != 0) {
 		return 0;
 	}
 
@@ -168,7 +168,7 @@ env(int argc, char **argv)
 #else
 	extern char **environ;
 
-	if (argc == 1) {
+	if(argc == 1) {
 		fprintf(
 		    stderr,
 		    "Please enter a environment variable "
@@ -178,15 +178,15 @@ env(int argc, char **argv)
 		return 1;
 	}
 
-	if (strcmp(argv[1], "--ls") == 0) {
+	if(strcmp(argv[1], "--ls") == 0) {
 
-		for (char **env = environ; *env; env++) {
+		for(char **env = environ; *env; env++) {
 			printf("%s\n", *env);
 		}
 
 		return 0;
-	} else if (argc == 3 && strcmp(argv[1], "--delete") == 0) {
-		if (unsetenv(argv[2]) == 0) {
+	} else if(argc == 3 && strcmp(argv[1], "--delete") == 0) {
+		if(unsetenv(argv[2]) == 0) {
 			printf(
 			    "%s: Environment Variable Removed successfully\n",
 			    argv[2]);
@@ -197,7 +197,7 @@ env(int argc, char **argv)
 		return 1;
 	}
 	
-	if (argc == 4 && setenv(argv[1], argv[3], 1) == 0) {
+	if(argc == 4 && setenv(argv[1], argv[3], 1) == 0) {
 		return 0;
 	}
 

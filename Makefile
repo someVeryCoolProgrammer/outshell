@@ -3,7 +3,7 @@ CPPFLAGS := -Iinclude -I.
 CFLAGS :=  -std=c23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
 SRC := outshell/main.c commands/commands.c \
        process_user_input/parser.c process_user_input/lexer.c \
-       utils/get_current_dir.c utils/prompt.c \
+       utils/get_current_directory.c utils/prompt.c \
        launch_program/launch.c
 CFLAGS :=  -std=gnu23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
 

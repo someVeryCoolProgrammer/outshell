@@ -4,10 +4,10 @@
 
 typedef struct
 {
-	int (*commands)(int argc, char **argv);
+	int(*commands)(int argc, char **argv);
 	const char *command_name;
-} command_t;
+} Commands;
 
-void parser (void);
+void parser(void);
 
 #endif
