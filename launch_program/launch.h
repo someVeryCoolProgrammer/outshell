@@ -4,6 +4,6 @@
 #include <stdbool.h>
 
 
-bool launch(int argc, char **argv);
+bool launch(size_t argc, char **argv);
 
 #endif

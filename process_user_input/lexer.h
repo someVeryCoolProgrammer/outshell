@@ -1,6 +1,6 @@
 #ifndef LEXER_H
 #define LEXER_H
 
-int lexer(char *user_input, char **lexemes);
+size_t lexer(char *user_input, char **tokens);
 
 #endif

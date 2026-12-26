@@ -4,10 +4,10 @@ AllowShortLoopsOnASingleLine: false
 BreakBeforeBraces: Custom
 BraceWrapping:
   AfterControlStatement: Never
-  AfterEnum: true
+  AfterEnum: false 
   AfterFunction: true
-  AfterStruct: true
-  BeforeElse: false
+  AfterStruct: false 
+  BeforeElse: false 
 BreakAfterReturnType: All
 ColumnLimit: 80
 IndentCaseLabels: true

@@ -15,16 +15,16 @@
 #endif
 
 int
-pwd(int argc, char **argv)
+pwd(size_t argc, char **argv)
 {
-	if(argc > 1) {
+	if (argc > 1) {
 		invalid_argument(argc, argv);
-		return 1;	
+		return 1;
 	}
 
 	char path[BUFFER];
 
-	if(get_current_directory(path, BUFFER) == 1) {
+	if (get_current_directory(path, BUFFER) == 1) {
 		fprintf(stderr, "Failed to get current directory. Try "
 				"restarting outshell.\n");
 		return 1;
@@ -35,13 +35,13 @@ pwd(int argc, char **argv)
 }
 
 int
-help(int argc, char **argv)
+help(size_t argc, char **argv)
 {
-	if(argc > 1) {
+	if (argc > 1) {
 		invalid_argument(argc, argv);
-		return 1;	
+		return 1;
 	}
-	
+
 	printf("\npwd    Print the current directory you're in.\n"
 	       "exit   Exit outshell.\n"
 	       "help   outshell's help guide.\n"
@@ -53,19 +53,19 @@ help(int argc, char **argv)
 	       "\tFlags:\n\t\t--ls: List all environment variables.\n\t\t\t "
 	       "env --ls"
 	       "\n\t\t --delete: List all environment variables.\n\t\t\tenv "
-	       "<environment variable name>");
+	       "<environment variable name>\n");
 	return 0;
 }
 
 int
-cd(int argc, char **argv)
+cd(size_t argc, char **argv)
 {
 #ifdef _WIN32
-	if(argc == 1) {
+	if (argc == 1) {
 		return 0;
 	}
 
-	if(SetCurrentDirectoryA(argv[1]) != 0) {
+	if (SetCurrentDirectoryA(argv[1]) != 0) {
 		return 0;
 	}
 
@@ -76,26 +76,26 @@ cd(int argc, char **argv)
 	return 1;
 #else
 
-	if(argc == 1) {
+	if (argc == 1) {
 		return 0;
 	}
 
-	if(chdir(argv[1]) == 0) {
+	if (chdir(argv[1]) == 0) {
 		return 0;
 	}
 
 	fprintf(stderr,
 		"%s: No such directory. Try "
-		"absoloute path.",
+		"absoloute path.\n",
 		argv[1]);
 	return 1;
 #endif
 }
 
 int
-echo(int argc, char **argv)
+echo(size_t argc, char **argv)
 {
-	for(int i = 1; i < argc; i++) {
+	for (size_t i = 1; i < argc; i++) {
 		printf("%s ", argv[i]);
 	}
 	printf("\n");
@@ -104,7 +104,7 @@ echo(int argc, char **argv)
 }
 
 int
-clear(int argc, char **argv)
+clear(size_t argc, char **argv)
 {
 #ifdef _WIN32
 	system("cls");
@@ -119,10 +119,10 @@ clear(int argc, char **argv)
 }
 
 int
-env(int argc, char **argv)
+env(size_t argc, char **argv)
 {
 #ifdef _WIN32
-	if(argc == 1) {
+	if (argc == 1) {
 		fprintf(
 		    stderr,
 		    "Please enter an environment variable "
@@ -132,10 +132,10 @@ env(int argc, char **argv)
 		return 1;
 	}
 
-	if(strcmp(argv[1], "--ls") == 0) {
+	if (strcmp(argv[1], "--ls") == 0) {
 		char *all_env_vars = GetEnvironmentStringsA();
 
-		if(all_env_vars == NULL) {
+		if (all_env_vars == NULL) {
 			fprintf(stderr, "GetEnvironmentStrings "
 					"function failed.\n");
 			return 1;
@@ -150,9 +150,9 @@ env(int argc, char **argv)
 		FreeEnvironmentStringsA(all_env_vars);
 
 		return 0;
-	} else if(strcmp(argv[1], "--delete") == 0 &&
+	} else if (strcmp(argv[1], "--delete") == 0 &&
 		   SetEnvironmentVariableA(argv[2], NULL) != 0) {
-		if(argc < 3) {
+		if (argc < 3) {
 			fprintf(stderr, "Please enter an environment "
 					"variable to delete: "
 					"\n");
@@ -163,7 +163,7 @@ env(int argc, char **argv)
 		return 0;
 	}
 
-	if(argc == 4 && SetEnvironmentVariable(argv[1], argv[3]) != 0) {
+	if (argc == 4 && SetEnvironmentVariable(argv[1], argv[3]) != 0) {
 		return 0;
 	}
 
@@ -174,7 +174,7 @@ env(int argc, char **argv)
 #else
 	extern char **environ;
 
-	if(argc == 1) {
+	if (argc == 1) {
 		fprintf(
 		    stderr,
 		    "Please enter a environment variable "
@@ -184,15 +184,15 @@ env(int argc, char **argv)
 		return 1;
 	}
 
-	if(strcmp(argv[1], "--ls") == 0) {
+	if (strcmp(argv[1], "--ls") == 0) {
 
-		for(char **env = environ; *env; env++) {
+		for (char **env = environ; *env; env++) {
 			printf("%s\n", *env);
 		}
 
 		return 0;
-	} else if(argc == 3 && strcmp(argv[1], "--delete") == 0) {
-		if(unsetenv(argv[2]) == 0) {
+	} else if (argc == 3 && strcmp(argv[1], "--delete") == 0) {
+		if (unsetenv(argv[2]) == 0) {
 			printf(
 			    "%s: Environment Variable Removed successfully\n",
 			    argv[2]);
@@ -202,15 +202,14 @@ env(int argc, char **argv)
 				"character if included.\n");
 		return 1;
 	}
-	
-	if(argc == 4 && setenv(argv[1], argv[3], 1) == 0) {
+
+	if (argc == 4 && setenv(argv[1], argv[3], 1) == 0) {
 		return 0;
 	}
 
-	fprintf(stderr,
-		"setenv function failed. "
-		"Please check that you have provided 4 "
-		"arguments.\nSyntax:\n\tenv <name> = <value>\n");
+	fprintf(stderr, "setenv function failed. "
+			"Please check that you have provided 4 "
+			"arguments.\nSyntax:\n\tenv <name> = <value>\n");
 	return 1;
 #endif
 	return 0;

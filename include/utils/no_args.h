@@ -1,6 +1,8 @@
 #ifndef NO_ARGS_H
 #define NO_ARGS_H
 
-void invalid_argument(int argc, char **argv);
+#include <stddef.h>
+
+void invalid_argument(size_t argc, char **argv);
 
 #endif

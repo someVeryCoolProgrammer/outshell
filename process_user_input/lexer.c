@@ -1,20 +1,29 @@
+#include <stddef.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
+
 #include <utils/buffer_size.h>
 
 #include "lexer.h"
 
-// This lexer will be rewritten soon.
-int
-lexer(char *user_input, char **lexemes)
+size_t
+lexer(char *user_input, char **tokens)
 {
-	char *lexeme = strtok(user_input, " ");
+	size_t i = 0;
 
-	int i = 0;
+	size_t len = strlen(user_input);
 
-	while(lexeme != NULL && i < BUFFER) {
-		lexemes[i++] = lexeme;
-		lexeme = strtok(NULL, " ");
+	tokens[i] = &user_input[0];
+
+	for (size_t j = 0; j < len; j++) {
+		if (user_input[j] == ' ') {
+			i++;
+			user_input[j] = '\0';
+			tokens[i] = &user_input[j + 1];
+		}
 	}
 
-	return i;
+	/* Increment i by one because argc starts at 0. */
+	return ++i;
 }
