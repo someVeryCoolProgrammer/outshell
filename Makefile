@@ -1,29 +1,43 @@
 CC := gcc
 CPPFLAGS := -Iinclude -I.
-CFLAGS :=  -std=c23 -Wall -Wextra -Wpedantic -Wconversion -Wshadow
-
-SRC := outshell/main.c commands/commands.c \
-       process_user_input/parser.c process_user_input/lexer.c \
-       utils/get_current_directory.c launch_program/launch.c \
-       utils/no_args.c
 
 CFLAGS :=  -std=gnu23 
 WARNINGS := -Wall -Wextra -Wpedantic -Wconversion -Wshadow
 
+BIN_DIR := bin
+
+ifeq ($(OS),Windows_NT)
+SRC := $(shell powershell -NoProfile -Command "Get-ChildItem -Recurse -File -Filter '*.c' | Where-Object { $$_.FullName -notlike '*\$(BIN_DIR)\*' } | ForEach-Object { $$_.FullName.Substring((Get-Location).Path.Length + 1).Replace('\','/') }")
+else
+SRC := $(shell find . -type f -name "*.c" -not -path "./$(BIN_DIR)/*")
+endif
+
+OBJ := $(patsubst %.c,$(BIN_DIR)/%.o,$(SRC))
+
+OUTSHELL := outshell
+
 .PHONY: all run clean help d format
 
 ifeq ($(OS),Windows_NT)	
-all: 
+all: $(OUTSHELL) 
+
+$(BIN_DIR)/%.o: %.c
+	@if not exist $(@D) mkdir $(@D)
 	@if not exist bin mkdir bin	
-	@$(CC) -O3 $(SRC) $(CPPFLAGS) $(CFLAGS) -o .\bin\outshell.exe
+	@$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
+
+$(OUTSHELL): $(OBJ)
+	@$(CC) $(OBJ) -o $(BIN_DIR)/$@
 
 # It would be quite annoying to type out develop each time I have to
 # recompile outshell for development purposes. Therefore, I named it d.
-d:
+d: $(SRC)
+	@if not exist $(@D) mkdir $(@D)
 	@if not exist bin mkdir bin	
-	@$(CC) -O0 $(SRC) $(CPPFLAGS) $(WARNINGS) $(CFLAGS) -o .\bin\outshell.exe
+	@$(CC) -O0 $(CPPFLAGS) $(CFLAGS) $(WARNINGS) $(SRC) -o $(BIN_DIR)\$(OUTSHELL) 
 run:
-	@.\bin\outshell.exe
+	@.\$(BIN_DIR)\$(OUTSHELL)
+
 clean:
 	@del /Q .\bin\*
 
@@ -32,13 +46,22 @@ format:
 
 else
 all:
-	@mkdir -p bin 
-	@$(CC) -O3 $(SRC) $(CPPFLAGS) $(CFLAGS) -o ./bin/outshell
-d:
+$(BIN_DIR)/%.o: %.c
+	@mkdir -p $(@D)
 	@mkdir -p bin
-	@$(CC) -O0 $(SRC) $(CPPFLAGS) $(WARNINGS) $(CFLAGS) -o ./bin/outshell
+	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $< -o $@
+
+$(OUTSHELL): $(OBJ)
+	@$(CC) $(OBJ) -o $(BIN)/$@
+
+
+d: $(SRC)
+	@mkdir -p $(@D)
+	@mkdir -p bin
+	@$(CC) -O0 $(CPPFLAGS) $(CFLAGS) $(WARNINGS) $(SRC) -o $(BIN_DIR)/$(OUTSHELL) 
+
 run:
-	@./bin/outshell
+	@./$(BIN_DIR)/$(OUTSHELL)
 
 clean:
 	@rm -rf ./bin/*
