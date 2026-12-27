@@ -1,13 +1,13 @@
 <!-- Thank you for contributing to this outshell! -->
 
-### What Did You Change?
+### What Did You Change:
 
-### Why Did You Change What You Changed?
+### Why Did You Change What You Changed:
 
-### (Optional) Please Include Some Code Snippets. 
+### (Optional) Please Include Some Code Snippets: 
 
-### (Optional) Anything Else You Would Like To Share? 
+### (Optional) Anything Else You Would Like To Share: 
 
-### Check off the following:
-- [] I have read the code that I have written. 
-- [] I have followed [outshell's coding standards](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CONTRIBUTING.md) to the best of my ability.
+### Checklist:
+- [] I have followed [CONTRIBUTING.md](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CONTRIBUTING.md) to the best of my ability.
+- [] I agree to comply with [CODE_OF_CONDUCT.md](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CONTRIBUTING.md).

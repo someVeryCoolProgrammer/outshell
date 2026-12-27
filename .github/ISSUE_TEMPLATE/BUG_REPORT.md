@@ -1,22 +1,22 @@
 ---
-name: Bug report
-about: Report a bug
-title: "[BUG]"
+name: Bug Report
+about: Report A Bug.
+title: ''
 labels: ''
 assignees: ''
 
 ---
 
-### Describe The Bug
+### Describe The Bug:
 
-### Steps To Reproduce
+### Steps To Reproduce:
 
-### Expected Behavior
+### Expected Behavior:
 
-### (Optional) Screenshots And/Or Videos
+### Version And Operating System:
+ - OS And OS Version
+ - Outshell Version
 
-### Version And Operating System
- - OS
- - outshell Version
+### Additional Context:
 
-### Additional Context
+### (Optional) Screenshots And/Or Videos:

@@ -1,16 +1,16 @@
 ---
-name: Feature request
-about: Request a feature
-title: "[FEATURE]"
+name: Feature Request
+about: Request A Feature.
+title: ''
 labels: ''
 assignees: ''
 
 ---
 
-### Is Your Feature Request Related To A Problem?
+### Is Your Feature Request Related To A Problem:
 
-### Describe The Solution
+### Describe A Solution You've Considered:
 
-### Describe Alternatives You've Considered
+### Describe Alternatives You've Considered:
 
-### Additional Context
+### Additional Context:
