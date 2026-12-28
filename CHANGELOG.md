@@ -1,3 +1,28 @@
+# 28/12/'26 2.0.0
+
+### Rename
+
+- `exit` ---> `quit`.
+
+### Remove
+
+- Removed the `quit` function.
+- Removed the welcome message.
+- Removed `echo`'s `scanf`.
+- Replaced `strtok()` with a tokenizer capable of handling shell syntax.
+
+# Add
+
+- Added command line arguments to all commands.
+- Switched from `scanf` to `fgets`.
+- Added user-input tokenization.
+- Removed all magic numbers.
+- Added warnings for invalid commands.
+- Improved documentation.
+- Improved help messages.
+- Added `.clang-format`.
+- Improved the Makefile by abstracting away internal build details from what users see.
+
 # 19/12/'26 1.0.23
 
 ### Fixed Bugs:
