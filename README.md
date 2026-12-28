@@ -1,8 +1,8 @@
 # About
 
-outshell is a free and open-source shell that is: terse, easy to use, and fast. outshell is available for both Windows and Unix-like operating systems. 
+Outshell is a free and open-source shell that is: terse, easy to use, and fast. Outshell is available for both Windows and Unix-like operating systems. 
 
-[![outshell's Version](https://img.shields.io/github/v/release/someVeryCoolProgrammer/outshell)](https://github.com/someVeryCoolProgrammer/outshell/releases/latest)
+[![Outshell's Version](https://img.shields.io/github/v/release/someVeryCoolProgrammer/outshell)](https://github.com/someVeryCoolProgrammer/outshell/releases/latest)
 
 # Requirements
 
@@ -18,10 +18,8 @@ git clone --depth 1 https://github.com/someVeryCoolProgrammer/outshell.git
 cd outshell
 
 make
-
-make run
 ```
 
 # Contributing
 
-To contribute to outshell, start off by reading [outshell's code of conduct](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CODE_OF_CONDUCT.md) and [outshell's contributing policy](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CONTRIBUTING.md). All contributions are greatly appreciated. 
+To contribute to outshell, start off by reading [CODE_OF_CONDUCT.md](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CODE_OF_CONDUCT.md) and [CONTRIBUTING.md](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CONTRIBUTING.md). All contributions are greatly appreciated. 

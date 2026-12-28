@@ -16,11 +16,13 @@ OBJ := $(patsubst %.c,$(BIN_DIR)/%.o,$(SRC))
 
 OUTSHELL := outshell
 
-.PHONY: all run clean help d format
+.PHONY: all run clean help d format outshell
+
 
 ifeq ($(OS),Windows_NT)	
-all: $(OUTSHELL) 
+all: clean format compile run
 
+compile: $(OUTSHELL) 
 $(BIN_DIR)/%.o: %.c
 	@if not exist $(@D) mkdir $(@D)
 	@if not exist bin mkdir bin	
@@ -45,7 +47,9 @@ format:
 	@for /r . %%f in (*.c) do clang-format -i %%f
 
 else
-all:
+all: clean format compile run
+
+compile:
 $(BIN_DIR)/%.o: %.c
 	@mkdir -p $(@D)
 	@mkdir -p bin
@@ -72,8 +76,9 @@ format:
 endif
 
 help:
-	@echo all:   	Compile outshell for regular use. 		Usage: make
-	@echo d:     	Compile outshell for development purposes. 	Usage: make d
-	@echo run:   	Run outshell. 					Usage: make run
-	@echo clean: 	Remove build files.				Usage: make clean
-	@echo format:	Format outshell.				Usage: make format 
+	@echo all:		Run all rules that are needed to compile and run outshell.	Usage: make
+	@echo compile:   	Compile outshell for regular use. 				Usage: make outshell 
+	@echo d:     		Compile outshell for development purposes. 			Usage: make d
+	@echo run:   		Run outshell. 							Usage: make run
+	@echo clean: 		Remove build files.						Usage: make clean
+	@echo format:		Format outshell.						Usage: make format 
