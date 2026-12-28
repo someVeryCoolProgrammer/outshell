@@ -1,84 +1,59 @@
 CC := gcc
-CPPFLAGS := -Iinclude -I.
 
-CFLAGS :=  -std=gnu23 
-WARNINGS := -Wall -Wextra -Wpedantic -Wconversion -Wshadow
+CPPFLAGS := -Iinclude -I.
+CFLAGS := -std=gnu23
 
 BIN_DIR := bin
+OUTSHELL := $(BIN_DIR)/outshell
 
 ifeq ($(OS),Windows_NT)
-SRC := $(shell powershell -NoProfile -Command "Get-ChildItem -Recurse -File -Filter '*.c' | Where-Object { $$_.FullName -notlike '*\$(BIN_DIR)\*' } | ForEach-Object { $$_.FullName.Substring((Get-Location).Path.Length + 1).Replace('\','/') }")
+# Contain "./"<path> in path. SRC removes it. This also applies to RAW_SRC for Unix.
+RAW_SRC := $(shell powershell -NoProfile -Command "Get-ChildItem -Recurse -File -Filter '*.c' | Where-Object { $$_.FullName -notlike '*\$(BIN_DIR)\*' } | ForEach-Object { $$_.FullName.Substring((Get-Location).Path.Length + 1).Replace('\','/') }")
+
+MKDIR_OBJ = powershell -NoProfile -Command "New-Item -ItemType Directory -Force -Path $(@D) | Out-Null"
+MKDIR_BIN = powershell -NoProfile -Command "New-Item -ItemType Directory -Force -Path $(BIN_DIR) | Out-Null"
+CLEAN = powershell -NoProfile -Command "Remove-Item -Recurse -Force $(BIN_DIR)/*"
+FORMAT = powershell -NoProfile -Command "Get-ChildItem -Recurse -File -Filter '*.c' | Where-Object { $$_.FullName -notlike '*\$(BIN_DIR)\*' } | ForEach-Object { clang-format -i $$_.FullName }"
+
 else
-SRC := $(shell find . -type f -name "*.c" -not -path "./$(BIN_DIR)/*")
+RAW_SRC := $(shell find . -type f -name "*.c" -not -path "./$(BIN_DIR)/*") 
+
+MKDIR_OBJ = mkdir -p $(@D)
+MKDIR_BIN = mkdir -p $(BIN_DIR)
+CLEAN = rm -rf $(BIN_DIR)/*
+FORMAT = find . -type f -name "*.c" -not -path ./$(BIN_DIR)/* -not -path ./.git/* -exec clang-format -i {} +
+
 endif
 
-OBJ := $(patsubst %.c,$(BIN_DIR)/%.o,$(SRC))
+SRC := $(patsubst ./%,%,$(RAW_SRC))
+OBJ := $(patsubst %.c,$(BIN_DIR)/obj/%.o,$(SRC))
 
-OUTSHELL := outshell
+.PHONY: all compile run clean format help
 
-.PHONY: all run clean help d format outshell
+all: clean compile run 
 
+compile: $(OUTSHELL)
 
-ifeq ($(OS),Windows_NT)	
-all: clean format compile run
-
-compile: $(OUTSHELL) 
-$(BIN_DIR)/%.o: %.c
-	@if not exist $(@D) mkdir $(@D)
-	@if not exist bin mkdir bin	
+$(BIN_DIR)/obj/%.o: %.c
+	@$(MKDIR_OBJ)
 	@$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
 
 $(OUTSHELL): $(OBJ)
-	@$(CC) $(OBJ) -o $(BIN_DIR)/$@
+	@$(MKDIR_BIN)
+	@$(CC) $(OBJ) -o $@
 
-# It would be quite annoying to type out develop each time I have to
-# recompile outshell for development purposes. Therefore, I named it d.
-d: $(SRC)
-	@if not exist $(@D) mkdir $(@D)
-	@if not exist bin mkdir bin	
-	@$(CC) -O0 $(CPPFLAGS) $(CFLAGS) $(WARNINGS) $(SRC) -o $(BIN_DIR)\$(OUTSHELL) 
-run:
-	@.\$(BIN_DIR)\$(OUTSHELL)
+run: $(OUTSHELL)
+	@./bin/outshell
 
 clean:
-	@del /Q .\bin\*
+	@$(CLEAN)
 
 format:
-	@for /r . %%f in (*.c) do clang-format -i %%f
-
-else
-all: clean format compile run
-
-compile:
-$(BIN_DIR)/%.o: %.c
-	@mkdir -p $(@D)
-	@mkdir -p bin
-	@$(CC) $(CPPFLAGS) $(CFLAGS) $(WARNINGS) -c $< -o $@
-
-$(OUTSHELL): $(OBJ)
-	@$(CC) $(OBJ) -o $(BIN)/$@
-
-
-d: $(SRC)
-	@mkdir -p $(@D)
-	@mkdir -p bin
-	@$(CC) -O0 $(CPPFLAGS) $(CFLAGS) $(WARNINGS) $(SRC) -o $(BIN_DIR)/$(OUTSHELL) 
-
-run:
-	@./$(BIN_DIR)/$(OUTSHELL)
-
-clean:
-	@rm -rf ./bin/*
-
-format:
-	@find . -type f -name "*.c" -exec clang-format -i {} + 
-
-endif
+	@$(FORMAT)
 
 help:
-	@echo all:		Run all rules that are needed to compile and run outshell.	Usage: make
-	@echo compile:   	Compile outshell for regular use. 				Usage: make outshell 
-	@echo d:     		Compile outshell for development purposes. 			Usage: make d
-	@echo run:   		Run outshell. 							Usage: make run
-	@echo clean: 		Remove build files.						Usage: make clean
-	@echo format:		Format outshell.						Usage: make format 
+	@echo all: 	Format, compile and run outshell.
+	@echo compile: 	Compile outshell.
+	@echo run: 	Run outshell.
+	@echo clean: 	Remove build files.
+	@echo format: 	Format source files.
