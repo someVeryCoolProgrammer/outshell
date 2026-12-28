@@ -19,7 +19,3 @@ cd outshell
 
 make
 ```
-
-# Contributing
-
-To contribute to outshell, start off by reading [CODE_OF_CONDUCT.md](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CODE_OF_CONDUCT.md) and [CONTRIBUTING.md](https://github.com/someVeryCoolProgrammer/outshell/blob/main/CONTRIBUTING.md). All contributions are greatly appreciated. 
